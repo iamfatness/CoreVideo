@@ -14,6 +14,8 @@ publishing a dual-platform release. Keep the SDK draft private.
 ## Build Inputs
 
 - `main` is up to date and all intended commits are pushed.
+- The release tag points at a commit on `main`. Both release workflows refuse
+  any other tag (`tag-on-main` job); never tag a feature or release branch.
 - The Zoom SDK runtime is unpacked on the build machine at
   `third_party/zoom-sdk` (or pass `-ZoomSdkDir`).
 - Windows build embeds the production Public Client ID:

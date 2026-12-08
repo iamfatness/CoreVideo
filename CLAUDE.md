@@ -2,7 +2,7 @@
 
 Project notes for Claude Code sessions working in this repository: CoreVideo,
 the OBS Studio plugin that pulls Zoom meeting video and audio into OBS as
-native sources. Current release: **v0.1.50** (2026-11-14). Update this file in
+native sources. Current release: **v0.1.55** (2026-11-25). Update this file in
 the same change as any substantive work — docs-updated is part of done.
 
 ## Architecture in one paragraph
@@ -1658,10 +1658,10 @@ Pro ships from `iamfatness/CoreVideoPro`; `PRO_VERSION` and the `PRO_*` URLs in
 `scripts/build-site.mjs` are its only coupling. The announcement
 (`/news/corevideo-pro-1-0/`) pins the 1.0.0 installer on purpose; every other
 Pro download button uses releases/latest. `/pro/` and `/pro/documentation/`
-describe only what the CoreVideoPro README marks proven or shipped. The old
-June concept render (captions, Magic Scene) is no longer shown because 1.0
-excludes both; replace the brand-lockup hero with a real 1.0 capture when one
-exists. The home page `announcementStrip()` is news: remove it once 1.0 is old.
+describe only what the CoreVideoPro README marks proven or shipped. The Pro
+hero shows the real Studio on macOS with eight AI-generated guest feeds
+rendered through the local test engine. The ZComms hero shows the released `v0.1.14`
+panel rendered with sample participant and channel state.
 
 Every `<pre>` and `<table>` gets `tabindex="0"` at the single write point
 (`focusableScrollRegions()` in `writeText`), because they scroll inside
@@ -1687,8 +1687,7 @@ implementations.
 ## macOS website downloads (2026-09-06)
 
 The site builder keeps `MAC_VERSION` separate from the stable Windows version.
-The macOS download is the locally signed/notarized `.pkg` on v0.1.45-beta.1;
-its GitHub filename includes `v`. Do not restore the withdrawn macOS ZIP link.
+The macOS download is the locally signed and notarized `.pkg`. Its GitHub filename includes `v`.
 Home, download, and plugin docs point to `/download/#macos`.
 
 ## Media failure presentation (2026-09-06 soak)

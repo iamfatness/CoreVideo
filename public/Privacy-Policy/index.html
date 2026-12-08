@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script src="/assets/google-tag-manager.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSHZHBGZ"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy | CoreVideo</title>
   <meta name="description" content="Privacy Policy for CoreVideo: what the OBS plugin processes locally on your machine, what is never uploaded, and which third-party services are involved.">
-  <meta name="theme-color" content="#0a0b0c">
+  <meta name="theme-color" content="#111620">
   <link rel="icon" href="/favicon.svg">
   <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -25,16 +27,32 @@
   <meta name="twitter:description" content="Privacy Policy for CoreVideo: what the OBS plugin processes locally on your machine, what is never uploaded, and which third-party services are involved.">
   <meta name="twitter:image" content="https://corevideo.io/assets/corevideo-share.jpg">
   <meta name="twitter:image:alt" content="CoreVideo - Zoom participant video and audio as native OBS Studio sources">
+  <link rel="stylesheet" href="/assets/site-shell.css">
   <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site-nav.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "606f185a54e7489bb11a93235343469b"}'></script>
 </head>
 <body class="document-page">
-  <header class="site-header">
-    <a class="brand" href="/"><svg class="mv" viewBox="0 0 32 24" width="28" height="21" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="22" stroke="currentColor" stroke-width="1.2" opacity=".45"/><line x1="2" y1="12" x2="30" y2="12" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="17.4" y="2.6" width="12.8" height="8.6" rx="1.6" fill="#22c86e"/></svg><span>CoreVideo</span></a>
-    <nav><a href="/">Home</a><a href="/pro/">CoreVideo Pro</a><a href="/zcomms/">ZComms</a><a href="/pro/documentation/">Pro Docs</a><a href="/documentation/">Plugin Docs</a><a href="/core-plugin/">Core Plugin</a><a href="/download/">Download</a><a href="/terms/">Terms</a><a href="/privacy/" aria-current="page">Privacy</a><a href="/support/">Support</a></nav>
-  </header>
-  <main class="content">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" ><svg class="mv" viewBox="0 0 32 24" width="28" height="21" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="22" stroke="currentColor" stroke-width="1.2" opacity=".45"/><line x1="2" y1="12" x2="30" y2="12" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="17.4" y="2.6" width="12.8" height="8.6" rx="1.6" fill="#22c86e"/></svg><span>CoreVideo</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <details class="site-menu">
+        <summary>Products<span class="site-chevron" aria-hidden="true"></span></summary>
+        <div class="site-menu-panel">
+          <a href="/obs/">CoreVideo for OBS</a><a href="/pro/">CoreVideo Pro</a><a href="/edge/">CoreVideo Edge</a><a href="/zcomms/">ZComms</a><a href="/volt/">Volt</a>
+        </div>
+      </details>
+      <a href="/documentation/">Docs</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <a class="site-download" href="/download/">Downloads</a>
+  </div>
+</header>
+  <main class="content" id="main-content" tabindex="-1">
     <h1>Privacy Policy</h1>
-<p><em>Last updated: September 2026</em></p>
+<p><em>Last updated: November 2026</em></p>
 <h2>Overview</h2>
 <p>CoreVideo is an open-source OBS Studio plugin. This privacy policy explains what data the plugin processes, where it goes, and what is stored.</p>
 <hr>
@@ -50,12 +68,12 @@
 <p>Two properties are worth stating plainly because they are not obvious:</p>
 <ul><li>Talkback requires CoreVideo's own meeting microphone to be unmuted, so CoreVideo unmutes itself for the duration of a key and restores the previous state on release if it was the one that opened it.</li><li>The talkback diagnostic probe sends an audible three-second test tone to the selected participant and briefly lowers their meeting audio. Only run it on someone who is expecting it.</li></ul>
 <h3>Recordings You Make</h3>
-<p>CoreVideo's ISO recorder writes MP4 video and WAV audio files, plus an FFmpeg log per session, to a folder the operator chooses. Diagnostic support bundles are written to the OBS plugin configuration directory. All of these stay on the operator's machine; CoreVideo never uploads them. A support bundle redacts credentials but does contain meeting and participant display names, participant IDs, and recording file paths - review one before sharing it.</p>
+<p>CoreVideo's ISO recorder writes MP4 files with participant video and audio, plus an FFmpeg log per session, to a folder the operator chooses. Diagnostic support bundles are written to the OBS plugin configuration directory. All of these stay on the operator's machine; CoreVideo never uploads them. A support bundle redacts credentials but does contain meeting and participant display names, participant IDs, and recording file paths - review one before sharing it.</p>
 <p>The Zoom Meeting SDK is initialised with its own logging and crash dumps enabled, which it writes locally under its own control. CoreVideo does not set or override that location and does not collect those files.</p>
 <h3>Credentials and Tokens</h3>
 <p>Published CoreVideo builds use Zoom Public Client OAuth + PKCE through the CoreVideo broker. End users do not enter Zoom app client secrets.</p>
 <p>The following local settings may be saved by the plugin:</p>
-<table><thead><tr><th>Credential / setting</th><th>Storage location</th><th>Purpose</th></tr></thead><tbody><tr><td>Zoom OAuth access/refresh tokens</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>Zoom sign-in, token refresh, and ZAK requests</td></tr><tr><td>Control server token</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>Authenticating TCP API clients</td></tr><tr><td>Control server ports</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>TCP JSON and UDP OSC port configuration</td></tr><tr><td>Talkback preferences</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>The chosen talkback audio source name and latch setting</td></tr><tr><td>Output profiles</td><td>OBS plugin config directory</td><td>Optional participant-to-source mappings</td></tr><tr><td>Support bundles</td><td>OBS plugin config directory</td><td>Local troubleshooting exports, written only when the operator asks</td></tr></tbody></table>
+<table tabindex="0"><thead><tr><th>Credential / setting</th><th>Storage location</th><th>Purpose</th></tr></thead><tbody><tr><td>Zoom OAuth access/refresh tokens</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>Zoom sign-in, token refresh, and ZAK requests</td></tr><tr><td>Control server token</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>Authenticating TCP API clients</td></tr><tr><td>Control server ports</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>TCP JSON and UDP OSC port configuration</td></tr><tr><td>Talkback preferences</td><td>OBS global configuration, <code>[ZoomPlugin]</code> section</td><td>The chosen talkback audio source name and latch setting</td></tr><tr><td>Output profiles</td><td>OBS plugin config directory</td><td>Optional participant-to-source mappings</td></tr><tr><td>Support bundles</td><td>OBS plugin config directory</td><td>Local troubleshooting exports, written only when the operator asks</td></tr></tbody></table>
 <p>On Windows, OAuth tokens are DPAPI-protected before storage. Meeting SDK client secrets are not stored in the plugin or broker for the public-client production path.</p>
 <hr>
 <h2>Third-Party Services</h2>
@@ -65,10 +83,14 @@
 <h3>CoreVideo OAuth Broker</h3>
 <p>The broker at <code>corevideo.iamfatness.us</code> is used only for Zoom OAuth token exchange and refresh. It does not receive or process meeting audio, video, screen share, or participant media.</p>
 <h3>GitHub (Update Check)</h3>
-<p>Once per OBS session, CoreVideo makes a single anonymous HTTPS GET request to the public GitHub Releases API (<code>api.github.com/repos/iamfatness/CoreVideo/releases/latest</code>) to see whether a newer release is available. The request carries no meeting data, credentials, telemetry, or CoreVideo-specific identifiers - only what GitHub already logs for any anonymous HTTP request, such as an IP address, governed by GitHub's own privacy statement. The check never blocks startup, never downloads or installs anything, and fails silently when offline. It can be turned off in <strong>Tools -&gt; Zoom Plugin Settings -&gt; Check for updates on startup</strong>, which is enabled by default.</p>
+<p>Once per OBS session, CoreVideo makes a single anonymous HTTPS GET request to the public GitHub Releases API (<code>api.github.com/repos/iamfatness/CoreVideo/releases?per_page=100</code>) to check for a newer stable release with a package for the installed platform. The request carries no meeting data, credentials, telemetry, or CoreVideo-specific identifiers - only what GitHub already logs for any anonymous HTTP request, such as an IP address, governed by GitHub's own privacy statement. The check never blocks startup, never downloads or installs anything, and fails silently when offline. It can be turned off in <strong>Tools -&gt; Zoom Plugin Settings -&gt; Check for updates on startup</strong>, which is enabled by default.</p>
+<h3>FFmpeg Download</h3>
+<p>If the operator chooses <strong>Download FFmpeg</strong> in Zoom ISO Recorder, CoreVideo downloads a pinned FFmpeg build from GitHub on Windows or <code>ffmpeg.martin-riedl.de</code> on macOS. The request carries no meeting data or credentials. CoreVideo verifies the SHA-256 checksum and stores the binary in the operator's OBS settings folder. The operator can remove it from the same dock.</p>
 <h3>Cloudflare and GitHub (Documentation)</h3>
 <p>The documentation site at <code>corevideo.io</code> is served through Cloudflare and sourced from the public CoreVideo GitHub repository. Cloudflare's and GitHub's privacy policies apply to visits to that site:</p>
 <ul><li><a href="https://www.cloudflare.com/privacypolicy/">Cloudflare Privacy Policy</a></li><li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a></li></ul>
+<h3>Google Analytics (Website)</h3>
+<p>The public pages on <code>corevideo.io</code> use Google Analytics through Google Tag Manager to measure site usage, including page views. Google Analytics may use cookies to distinguish visits. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a> and the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>.</p>
 <hr>
 <h2>Data Retention</h2>
 <ul><li><strong>No meeting media is retained by CoreVideo</strong> beyond the local OBS session unless the operator records or streams through OBS, or uses CoreVideo's own ISO recorder.</li><li>ISO recordings, their FFmpeg logs, and support bundles persist on disk until the operator deletes them. CoreVideo never removes them and never uploads them.</li><li>OAuth tokens persist until the user signs out, revokes access, or removes the plugin configuration.</li><li>Credentials saved in the OBS config directory persist until deleted via the Settings dialog or plugin removal.</li><li>OBS itself may retain scenes, sources, and recordings per its own configuration - outside the scope of this policy.</li></ul>
@@ -83,7 +105,24 @@
 <p>For privacy questions, open an issue at <a href="https://github.com/iamfatness/CoreVideo/issues">github.com/iamfatness/CoreVideo/issues</a> with the label <code>privacy</code>.</p>
   </main>
   <footer class="site-footer">
-    <span>CoreVideo is an independent product and is not affiliated with Zoom Video Communications, Inc.</span>
-  </footer>
+  <div class="site-footer-inner">
+    <a class="brand" href="/"><svg class="mv" viewBox="0 0 32 24" width="28" height="21" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="22" stroke="currentColor" stroke-width="1.2" opacity=".45"/><line x1="2" y1="12" x2="30" y2="12" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="17.4" y="2.6" width="12.8" height="8.6" rx="1.6" fill="#22c86e"/></svg><span>CoreVideo</span></a>
+    <nav class="footer-links" aria-label="Products">
+      <a href="/obs/">CoreVideo for OBS</a><a href="/pro/">CoreVideo Pro</a><a href="/edge/">CoreVideo Edge</a><a href="/zcomms/">ZComms</a><a href="/volt/">Volt</a>
+    </nav>
+    <nav class="footer-links" aria-label="Resources">
+      <a href="/download/">Downloads</a>
+      <a href="/quickstart/">Operator quickstart</a>
+      <a href="/documentation/">OBS plugin docs</a>
+      <a href="/pro/documentation/">Pro docs</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/iamfatness/CoreVideo">GitHub</a>
+    </nav>
+    <div class="site-footer-end">
+      <span>CoreVideo is independent and is not affiliated with Zoom Video Communications, Inc.</span>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

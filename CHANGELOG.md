@@ -39,6 +39,12 @@ are tagged `vMAJOR.MINOR.PATCH` and published as
 
 Windows includes the microphone selection and muted-join fixes from v0.1.51.
 
+## [0.1.51] - 2026-11-24
+
+Windows x64 release. Keeps the Zoom SDK settings service alive across
+authentication and joins, fixes muted-join preflight, and supports explicitly
+selecting an input device. macOS continued on v0.1.50 for this release.
+
 ## [0.1.50] - 2026-11-14
 
 Full release for Windows and macOS (Apple Silicon). Screen share is the
@@ -1197,7 +1203,11 @@ sign-in, per-participant and screen-share sources, the Active Speaker
 Director, auto-reconnect, TCP/OSC control APIs, ISO recording, the Output
 Manager, and the initial Windows release packaging and CI pipeline.
 
-[Unreleased]: https://github.com/iamfatness/CoreVideo/compare/v0.1.45...HEAD
+[Unreleased]: https://github.com/iamfatness/CoreVideo/compare/v0.1.55...HEAD
+[0.1.55]: https://github.com/iamfatness/CoreVideo/compare/v0.1.53...v0.1.55
+[0.1.53]: https://github.com/iamfatness/CoreVideo/compare/v0.1.52...v0.1.53
+[0.1.52]: https://github.com/iamfatness/CoreVideo/compare/v0.1.51...v0.1.52
+[0.1.51]: https://github.com/iamfatness/CoreVideo/compare/v0.1.50...v0.1.51
 [0.1.45]: https://github.com/iamfatness/CoreVideo/compare/v0.1.45-beta.3...v0.1.45
 [0.1.45-beta.3]: https://github.com/iamfatness/CoreVideo/compare/v0.1.45-beta.2...v0.1.45-beta.3
 [0.1.45-beta.2]: https://github.com/iamfatness/CoreVideo/compare/v0.1.45-beta.1...v0.1.45-beta.2

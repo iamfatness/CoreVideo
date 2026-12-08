@@ -1,5 +1,6 @@
 #pragma once
 #include "hw-video-pipeline.h"
+#include "obs-oauth-return-uri.h"
 #include "zoom-reconnect.h"
 #include <cstdint>
 #include <string>
@@ -14,7 +15,7 @@ struct ZoomPluginSettings {
     std::string         oauth_client_id;
     // Optional global.ini override for the Zoom authorization URL (dev/staging).
     std::string         oauth_authorization_url;
-    std::string         oauth_redirect_uri = "corevideo://oauth/callback";
+    std::string         oauth_redirect_uri = kObsOAuthReturnUri;
     std::string         oauth_scopes = "user:read:zak user:read:user user:read:token";
     std::string         oauth_access_token;
     std::string         oauth_refresh_token;
@@ -41,6 +42,9 @@ struct ZoomPluginSettings {
     // Milliseconds to delay CoreVideo audio, to align it with the slower video
     // path. vMix operators routinely run 20-100+ ms here. 0-500 ms.
     uint32_t            audio_delay_ms = 0;
+    std::string         windows_input_mode = "unchanged";
+    std::string         windows_input_device_id;
+    std::string         windows_input_device_name;
 
     // ISO recorder panel defaults.
     std::string         iso_output_dir;

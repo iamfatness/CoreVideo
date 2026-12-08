@@ -343,8 +343,7 @@ ZoomPluginSettings ZoomPluginSettings::load()
     s.oauth_authorization_url = embedded_oauth_authorization_url
         ? kEmbeddedOAuthAuthorizationUrl
         : (oauth_authorization_url ? oauth_authorization_url : "");
-    if (oauth_redirect_uri && *oauth_redirect_uri)
-        s.oauth_redirect_uri = oauth_redirect_uri;
+    s.oauth_redirect_uri = obs_oauth_return_uri(oauth_redirect_uri ? oauth_redirect_uri : "");
     if (oauth_scopes && *oauth_scopes)
         s.oauth_scopes = oauth_scopes;
     s.oauth_access_token = unprotect_secret(
@@ -394,6 +393,13 @@ ZoomPluginSettings ZoomPluginSettings::load()
     s.audio_delay_ms = static_cast<uint32_t>(
         config_get_int(cfg, SECTION, "AudioDelayMs"));
     if (s.audio_delay_ms > 500) s.audio_delay_ms = 500;
+
+    const char *input_mode = config_get_string(cfg, SECTION, "WindowsInputMode");
+    if (input_mode && *input_mode) s.windows_input_mode = input_mode;
+    const char *input_id = config_get_string(cfg, SECTION, "WindowsInputDeviceId");
+    const char *input_name = config_get_string(cfg, SECTION, "WindowsInputDeviceName");
+    s.windows_input_device_id = input_id ? input_id : "";
+    s.windows_input_device_name = input_name ? input_name : "";
 
     const char *iso_output_dir = config_get_string(cfg, SECTION, "IsoOutputDir");
     const char *iso_ffmpeg_path = config_get_string(cfg, SECTION, "IsoFfmpegPath");
@@ -564,6 +570,9 @@ void ZoomPluginSettings::save() const
     config_set_int   (cfg, SECTION, "HideParticipantsWithoutVideo",
                       hide_participants_without_video ? 1 : 0);
     config_set_int   (cfg, SECTION, "AudioDelayMs", audio_delay_ms);
+    config_set_string(cfg, SECTION, "WindowsInputMode", windows_input_mode.c_str());
+    config_set_string(cfg, SECTION, "WindowsInputDeviceId", windows_input_device_id.c_str());
+    config_set_string(cfg, SECTION, "WindowsInputDeviceName", windows_input_device_name.c_str());
     config_set_string(cfg, SECTION, "IsoOutputDir",           iso_output_dir.c_str());
     config_set_string(cfg, SECTION, "IsoFfmpegPath",          iso_ffmpeg_path.c_str());
     config_set_string(cfg, SECTION, "IsoVideoEncoder",        iso_video_encoder.c_str());

@@ -1,5 +1,7 @@
 #include "zoom-engine-client.h"
+#include "zoom-settings.h"
 #include "speaker-director.h"
+#include "share-output-policy.h"
 #include "talkback-nomination-dispatch.h" // Task 5 fix round 2, N5
 #include "talkback-key.h"  // talkback_session_mic_blocked() -- Law 1
 #include "talkback-plan.h" // talkback_dedup_preserve_order() -- Task 5 fix round 1, F4
@@ -14,6 +16,7 @@
 #include <QJsonValue>
 #include <obs-module.h>
 #include <util/platform.h>
+#include <algorithm>
 #include <chrono>
 #include <cstdlib>
 #include <thread>
@@ -565,6 +568,7 @@ bool ZoomEngineClient::start(const std::string &jwt_token,
     // joined.
     {
         std::lock_guard<std::mutex> lk(m_mtx);
+        m_share_activity.reset();
         talkback_nomination_reset(m_talkback_nomination_status);
         m_talkback_nomination_pending = TalkbackNominationPending{};
         talkback_presence_reset(m_talkback_channel_presence);
@@ -683,6 +687,7 @@ void ZoomEngineClient::stop_for_reconnect()
     m_init_retry_waited_ms = 0;
     {
         std::lock_guard<std::mutex> lk(m_mtx);
+        m_share_activity.reset();
         m_init_payload.clear();
     }
     m_authenticated.store(false, std::memory_order_release);
@@ -1468,9 +1473,22 @@ void ZoomEngineClient::handle_event(const std::string &line)
         blog(LOG_INFO, "[obs-zoom-plugin] Zoom engine ready");
         return;
     }
+    if (cmd == "input_devices") {
+        std::lock_guard<std::mutex> lk(m_mtx);
+        m_input_devices.clear();
+        for (const auto &value : obj.value("devices").toArray()) {
+            const auto device = value.toObject();
+            m_input_devices.push_back({device.value("id").toString().toStdString(),
+                                      device.value("name").toString().toStdString()});
+        }
+        return;
+    }
     if (cmd == "auth_ok") {
         blog(LOG_INFO, "[obs-zoom-plugin] Zoom engine authenticated");
         m_authenticated.store(true, std::memory_order_release);
+#if defined(_WIN32)
+        refresh_input_devices();
+#endif
         {
             std::lock_guard<std::mutex> lk(m_mtx);
             if (m_join_pending)
@@ -1676,6 +1694,7 @@ void ZoomEngineClient::handle_event(const std::string &line)
         {
             std::lock_guard<std::mutex> lk(m_mtx);
             m_roster.clear();
+            m_share_activity.reset();
             m_active_speaker_id = 0;
             SpeakerDirector::instance().reset();
             // Task 5 fix round 1 (F2): the engine's own Leave path calls
@@ -1876,6 +1895,9 @@ void ZoomEngineClient::handle_event(const std::string &line)
                          "[obs-zoom-plugin] Permanent Zoom meeting failure %d (%s) - not retrying",
                          code, reason.toUtf8().constData());
                     ZoomReconnectManager::instance().on_join_failed(true);
+                } else if (reason == "input_policy") {
+                    m_state.store(MeetingState::Failed, std::memory_order_release);
+                    ZoomReconnectManager::instance().on_join_failed(true);
                 } else if (reason == "license") {
                     m_state.store(MeetingState::Failed, std::memory_order_release);
                     ZoomReconnectManager::instance().trigger(RecoveryReason::LicenseError);
@@ -1890,6 +1912,16 @@ void ZoomEngineClient::handle_event(const std::string &line)
                     }
                 }
             });
+        return;
+    }
+
+    if (cmd == "share_activity") {
+        const QJsonValue active = obj.value(QStringLiteral("active"));
+        if (active.isBool()) {
+            update_roster_state_and_notify([this, active] {
+                m_share_activity = active.toBool();
+            });
+        }
         return;
     }
 
@@ -1977,10 +2009,25 @@ void ZoomEngineClient::handle_event(const std::string &line)
     }
 }
 
+std::vector<ZoomEngineClient::InputDevice> ZoomEngineClient::input_devices() const
+{
+    std::lock_guard<std::mutex> lk(m_mtx);
+    return m_input_devices;
+}
+
+void ZoomEngineClient::refresh_input_devices()
+{
+    { std::lock_guard<std::mutex> lk(m_mtx); m_input_devices.clear(); }
+    if (m_authenticated.load()) write_json(R"({"cmd":"input_devices"})");
+}
+
 void ZoomEngineClient::send_join_locked()
 {
     if (!m_join_pending || m_pending_meeting_id.empty()) return;
 
+#if defined(_WIN32)
+    const auto input = ZoomPluginSettings::load();
+#endif
     const char *kind_str = (m_pending_kind == MeetingKind::Webinar) ? "webinar" : "meeting";
     blog(LOG_INFO, "[obs-zoom-plugin] Sending Zoom join to engine: meeting_id=%s kind=%s",
          m_pending_meeting_id.c_str(), kind_str);
@@ -1988,6 +2035,10 @@ void ZoomEngineClient::send_join_locked()
         R"(","passcode":")" + json_escape(m_pending_passcode) +
         R"(","display_name":")" + json_escape(m_pending_display_name) +
         R"(","kind":")" + kind_str + "\"";
+#if defined(_WIN32)
+    json += R"(,"input_mode":")" + json_escape(input.windows_input_mode) +
+            R"(","input_device_id":")" + json_escape(input.windows_input_device_id) + "\"";
+#endif
     if (!m_pending_tokens.on_behalf_token.empty()) {
         json += R"(,"on_behalf_token":")" +
             json_escape(m_pending_tokens.on_behalf_token) + "\"";
@@ -2061,6 +2112,15 @@ std::vector<ParticipantInfo> ZoomEngineClient::roster() const
 {
     std::lock_guard<std::mutex> lk(m_mtx);
     return m_roster;
+}
+
+bool ZoomEngineClient::screen_share_available() const
+{
+    std::lock_guard<std::mutex> lk(m_mtx);
+    return share_is_available(
+        m_share_activity,
+        std::any_of(m_roster.begin(), m_roster.end(),
+                    [](const ParticipantInfo &p) { return p.is_sharing_screen; }));
 }
 
 std::vector<ZoomEngineClient::DebugEvent>

@@ -26,8 +26,50 @@ permissions:
   contents: write
 
 jobs:
+  # v0.1.51-v0.1.55 shipped from branches that never reached main, so main
+  # silently lacked released fixes. Refuse to build or publish any tag whose
+  # commit is not on main: merge the release commit through a PR, then tag it.
+  tag-on-main:
+    name: Release tag is on main
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Refuse tags that are not on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            tag="${INPUT_VERSION}"
+          else
+            tag="${GITHUB_REF_NAME}"
+          fi
+          if ! [[ "$tag" =~ ^v[0-9A-Za-z.-]+$ ]]; then
+            echo "::error::Refusing suspicious tag '$tag'"
+            exit 1
+          fi
+          if ! sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${tag}" --jq .sha)"; then
+            echo "::error::Tag $tag does not exist in ${GITHUB_REPOSITORY}."
+            exit 1
+          fi
+          # compare main...<sha>: "behind" or "identical" means <sha> is an ancestor of main.
+          status="$(gh api "repos/${GITHUB_REPOSITORY}/compare/main...${sha}" --jq .status)"
+          case "$status" in
+            identical|behind)
+              echo "Tag $tag (${sha:0:8}) is on main."
+              ;;
+            *)
+              echo "::error::Tag $tag points at ${sha:0:8}, which is not on main (compare status: $status). Merge the release commit to main through a PR, then tag the commit on main."
+              exit 1
+              ;;
+          esac
+
   macos:
     name: macOS arm64 release bundle
+    needs: tag-on-main
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v7

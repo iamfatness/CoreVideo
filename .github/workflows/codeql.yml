@@ -28,7 +28,10 @@ jobs:
         with:
           languages: c-cpp
           build-mode: none
-          queries: security-and-quality
+          # security-extended: security queries only. The quality suite
+          # (naming, comment density, float equality) is lint, not a
+          # security signal, and buried real findings in ~300 notes.
+          queries: security-extended
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4.39.6

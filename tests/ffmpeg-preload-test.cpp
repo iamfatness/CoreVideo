@@ -23,6 +23,7 @@ extern "C" void blog(int log_level, const char *format, ...)
     (void)log_level;
     va_list args;
     va_start(args, format);
+    // flawfinder: ignore -- test stub; formats come from the loader's own literals.
     std::vfprintf(stderr, format, args);
     va_end(args);
     std::fputc('\n', stderr);

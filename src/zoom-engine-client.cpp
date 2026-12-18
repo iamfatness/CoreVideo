@@ -483,6 +483,7 @@ static void terminate_stale_engine_processes()
     // the process this hunts is by definition wedged past SIGTERM. Exit
     // status intentionally unchecked -- "nothing matched" and "killed one"
     // both leave the field clear for the launch that follows.
+    // flawfinder: ignore -- constant command string, no external input.
     (void)system("pkill -9 -x ZoomObsEngine 2>/dev/null");
 #endif
 }

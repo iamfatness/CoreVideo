@@ -122,8 +122,11 @@ jobs:
           flawfinder --columns --context --minlevel=1 src engine/src sidecar/src sidecar/tests tests \
             > security-reports/flawfinder.txt || true
           if flawfinder --help | grep -q -- "--sarif"; then
-            flawfinder --sarif --minlevel=4 src engine/src sidecar/src sidecar/tests tests \
-              > security-reports/flawfinder.sarif || true
+            # --minlevel is ignored for SARIF in flawfinder 2.0.x; filter after.
+            flawfinder --sarif src engine/src sidecar/src sidecar/tests tests \
+              > security-reports/flawfinder-all.sarif 2>/dev/null || true
+            python3 scripts/filter-flawfinder-sarif.py \
+              security-reports/flawfinder-all.sarif security-reports/flawfinder.sarif 4
           fi
 
       - name: Upload Flawfinder SARIF

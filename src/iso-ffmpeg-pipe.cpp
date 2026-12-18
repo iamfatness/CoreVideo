@@ -258,6 +258,7 @@ bool IsoFfmpegPipe::start(const std::string &program,
         for (const std::string &a : args)
             argv.push_back(const_cast<char *>(a.c_str()));
         argv.push_back(nullptr);
+        // flawfinder: ignore -- argv vector, no shell; program is the configured ffmpeg path.
         execvp(program.c_str(), argv.data());
         _exit(127);
     }

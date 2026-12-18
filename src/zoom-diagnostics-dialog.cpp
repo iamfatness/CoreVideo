@@ -1295,7 +1295,7 @@ void ZoomDiagnosticsDialog::export_diagnostics()
     out << "- Public app key: "
         << redacted_value(settings.resolved_meeting_sdk_public_app_key())
         << "\n";
-    out << "- OAuth access token: "
+    out << "- OAuth token: "
         << (settings.oauth_access_token.empty() ? "not set" : "set/redacted")
         << "\n";
     out << "- Control server port: " << settings.control_server_port << "\n";

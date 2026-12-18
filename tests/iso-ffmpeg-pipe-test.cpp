@@ -68,6 +68,7 @@ static std::string self_path()
     return buf;
 #else
     char buf[4096];
+    // flawfinder: ignore -- fixed /proc/self/exe path, NUL-terminated below.
     const ssize_t n = readlink("/proc/self/exe", buf, sizeof(buf) - 1);
     if (n <= 0)
         return "";

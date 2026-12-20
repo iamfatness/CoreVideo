@@ -586,7 +586,7 @@ function proPageContent() {
     <li>Setup asks for administrator approval once, to register the virtual camera.</li>
     <li>First launch downloads and verifies the media runtime, so it needs internet access.</li>
   </ul>
-  <p>Not in 1.0: macOS, captions, the automatic scene director, and Blackmagic or AJA capture. They are not on this page because they do not ship.</p>
+  <p>Not in ${PRO_LATEST}: macOS, captions, the automatic scene director, and Blackmagic or AJA capture. They are not on this page because they do not ship.</p>
 </section>
 <section>
   <h2>Which one do I use?</h2>
@@ -1366,9 +1366,9 @@ writeText(
   layout(
     {
       title: "CoreVideo Pro",
-      seoTitle: "CoreVideo Pro 1.0 - Zoom Production Studio for Windows",
+      seoTitle: "CoreVideo Pro - Zoom Production Studio for Windows",
       description:
-        "CoreVideo Pro 1.0 for Windows: Zoom guests as 1080p sources, scenes with Take, in-meeting talkback, ISO recording, streaming, NDI and a virtual camera.",
+        "CoreVideo Pro for Windows: 16 sources, 8 Zoom guests at 1080p, scenes with Take, graphics packs, talkback, ISO recording, streaming, NDI and virtual camera.",
       socialImage: screenshotSocialImage(PRO_STUDIO_IMAGE),
     },
     proPageContent(),
@@ -1388,7 +1388,7 @@ writeText(
     {
       title: "CoreVideo Pro Architecture",
       description:
-        "How CoreVideo Pro 1.0 is built: WinUI console, C++ media core, isolated Zoom engine, Direct3D 11 compositor, and recording, ISO, stream, NDI and camera outputs.",
+        "How CoreVideo Pro is built: WinUI console, C++ media core, isolated Zoom engine, Direct3D 11 compositor, and recording, ISO, stream, NDI and camera outputs.",
     },
     proDocsContent(),
     {

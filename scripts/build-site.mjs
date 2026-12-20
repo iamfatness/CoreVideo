@@ -90,6 +90,10 @@ const PRO_RELEASES_LATEST = `${PRO_REPO}/releases/latest`;
 const PRO_RELEASE_TAG = `${PRO_REPO}/releases/tag/v${PRO_VERSION}`;
 const PRO_SETUP = `${PRO_REPO}/releases/download/v${PRO_VERSION}/CoreVideoPro-Setup-v${PRO_VERSION}.exe`;
 const PRO_ANNOUNCEMENT = "/news/corevideo-pro-1-0/";
+// Latest Pro release for the homepage download (PRO_VERSION above stays the
+// 1.0 announcement's version).
+const PRO_LATEST = "1.5.0";
+const PRO_LATEST_SETUP = `${PRO_REPO}/releases/download/v${PRO_LATEST}/CoreVideoPro-Setup-v${PRO_LATEST}.exe`;
 
 // Pro 1.0 on macOS with eight generated guest feeds in a sample show.
 const PRO_STUDIO_IMAGE = {
@@ -129,9 +133,9 @@ const pages = [
   {
     source: "Home.md",
     title: "CoreVideo",
-    seoTitle: "CoreVideo - Production Tools for Live Zoom Shows",
+    seoTitle: "CoreVideo - Every Seat in the Control Room",
     description:
-      "Production tools for Zoom shows: the CoreVideo OBS plugin, CoreVideo Pro, Edge, ZComms, and Volt for routing, switching, talkback, recording, and publishing.",
+      "CoreVideo is a control-room system for Zoom shows. Pro mixes the show; Remote, Edge, Tally, Comms and Volt give every crew seat its own tool.",
     output: "index.html",
   },
   {
@@ -256,44 +260,84 @@ const products = [
   { name: "CoreVideo for OBS", path: "/obs/", platform: "Windows and Apple Silicon", description: "Bring Zoom guests into OBS as individual video and audio sources." },
   { name: "CoreVideo Pro", path: "/pro/", platform: "Windows", description: "Switch scenes, record, and stream from a standalone production studio." },
   { name: "CoreVideo Edge", path: "/edge/", platform: "Windows beta", description: "Route and record additional Zoom guests on a second machine." },
-  { name: "ZComms", path: "/zcomms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
+  { name: "CoreVideo Comms", path: "/zcomms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
   { name: "Volt", path: "/volt/", platform: "Source installation", description: "Run the rundown, cue clips, and publish from one show session." },
 ];
 
+// Homepage = a Pro multiview. Pro is the Program tile; every other CoreVideo
+// tool is a monitor tile labelled with the crew seat it serves and its status.
+// Status labels must stay true: "Coming" = not usable yet, "Beta" = pre-release.
+const SEAT_TILES = [
+  { seat: "Remote TD · A1", name: "CoreVideo Remote", status: "coming", tally: "pvw",
+    title: "Cut the show from anywhere.",
+    body: "Touch multiview, joystick reframing, PFL and loudness meters. In a browser, nothing to install." },
+  { seat: "Engineer", name: "CoreVideo Edge", status: "beta", path: "/edge/",
+    title: "Past eight guests, at full quality.",
+    body: "A second machine joins the meeting on its own Zoom account and feeds Pro over NDI or SRT." },
+  { seat: "Talent", name: "CoreVideo Tally", status: "available",
+    title: "Talent knows when they&rsquo;re live.",
+    body: "Red on Program, yellow in Preview, on any phone. One link and one PIN for the whole crew." },
+  { seat: "Producer", name: "CoreVideo Comms", status: "available", path: "/zcomms/",
+    title: "A voice in their ear, inside Zoom.",
+    body: "Producer talkback and IFB in the meeting your guests already joined." },
+  { seat: "Producer · editor", name: "Volt", status: "source", path: "/volt/",
+    title: "The rundown drives the show.",
+    body: "Stories, approvals and media in one place. Cleared clips go straight to Pro&rsquo;s Preview." },
+  { seat: "OBS streamer", name: "CoreVideo for OBS", status: "free", path: "/obs/",
+    title: "Zoom guests as OBS sources.",
+    body: "Each guest&rsquo;s video and audio as its own source. Windows and Apple Silicon." },
+  { seat: "Owner · admin", name: "CoreVideo account", status: "coming",
+    title: "One account runs it all.",
+    body: "Your organisation, your crew and every licence, managed at manage.corevideo.io." },
+  { seat: "Pro outputs", name: "CoreVideo Pro", status: "available", path: "/pro/",
+    title: "Stream, record and ISO at once.",
+    body: "RTMP and SRT out, a program recording, a synced recording per guest, NDI and virtual camera." },
+];
+
+const STATUS_LABEL = { available: "Available", beta: "Beta", coming: "Coming", free: "Free", source: "Source install" };
+
+function seatTile({ seat, name, status, tally, title, body, path }) {
+  const tag = path ? "a" : "div";
+  const href = path ? ` href="${path}"` : "";
+  return `<${tag} class="mv-tile${tally ? ` mv-${tally}` : ""}"${href}>
+      <span class="mv-bar"><span class="mv-seat">${tally === "pvw" ? "PVW · " : ""}${seat}</span><span class="mv-status mv-status-${status}">${STATUS_LABEL[status]}</span></span>
+      <span class="mv-body"><span class="mv-name">${name}</span><strong class="mv-title">${title}</strong><span class="mv-copy">${body}</span></span>
+    </${tag}>`;
+}
+
 function homeContent() {
-  return `<section class="suite-hero">
-  <div class="suite-intro">
-    <h1>Make Zoom the core of your show.</h1>
-    <p class="lede">Choose the tools you need to route guests, switch the show, cue talent, and deliver the recording.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#products">Explore products</a>
-      <a class="button" href="/download/">Get the OBS plugin</a>
+  return `<section class="mv-wall" aria-labelledby="home-heading">
+  <div class="mv-tile mv-pgm">
+    <span class="mv-bar"><span class="mv-seat"><span class="mv-dot" aria-hidden="true"></span>PGM · Director · TD</span><span class="mv-res">CoreVideo Pro · 1080p60</span></span>
+    <div class="mv-pgm-body">
+      <h1 id="home-heading">Every seat in the control room. One system.</h1>
+      <p class="lede">Director, A1, engineer, producer, talent. Each gets a CoreVideo tool, all on the same show, all under one account.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+        <a class="button" href="/pro/">What Pro does</a>
+      </div>
+      <p class="mv-fine">Version ${PRO_LATEST} for Windows. <a href="${PRO_RELEASES_LATEST}">Release notes</a></p>
     </div>
   </div>
-  <figure class="suite-media">
-    <img src="/assets/dynamic-gallery.webp" width="1400" height="776" fetchpriority="high" alt="Six Zoom guests composed from individual camera feeds in OBS">
-    <figcaption><span class="preview-label">Program preview</span><a href="/obs/">Made with CoreVideo for OBS</a></figcaption>
-  </figure>
+  ${SEAT_TILES.map(seatTile).join("\n  ")}
 </section>
-<section class="suite-products" id="products" aria-labelledby="products-heading">
-  <h2 id="products-heading">Choose your CoreVideo tools</h2>
-  <div class="product-grid">
-    ${products.map(({name, path, platform, description}) => `<a class="product-tile" href="${path}">
-      <span class="product-platform">${platform}</span>
-      <h3>${name}</h3>
-      <p>${description}</p>
-      <span class="link-arrow" aria-hidden="true">&nearr;</span>
-    </a>`).join("\n    ")}
+<section class="home-pillars" aria-labelledby="pillars-heading">
+  <h2 id="pillars-heading">Built for what happens after the guests join.</h2>
+  <div class="pillar-grid">
+    <div><h3>The show follows the meeting.</h3><p>The tile wall reflows as guests join and leave. Active-speaker cuts, names straight into lower thirds, and a show that keeps running through breakout rooms.</p></div>
+    <div><h3>Talkback inside the meeting.</h3><p>A 16-channel producer intercom carried in the same Zoom call your guests joined. No second app, no extra hardware.</p></div>
+    <div><h3>Picture and sound on one clock.</h3><p>A 1080p60 GPU pipeline keeps audio and video locked while you stream and record at the same time.</p></div>
+    <div><h3>Every guest recorded. Every frame checked.</h3><p>A synced recording for each guest on the program clock. Before each release, every output is checked frame by frame.</p></div>
   </div>
 </section>
 <section class="start-panel" aria-labelledby="start-heading">
   <div>
-    <h2 id="start-heading">Start with OBS</h2>
-    <p>Install the free plugin and route your first Zoom guest in OBS Studio.</p>
+    <h2 id="start-heading">Start with Pro. Add seats as the crew grows.</h2>
+    <p>Already in OBS? The free plugin brings Zoom guests in as sources today.</p>
   </div>
   <div class="hero-actions">
-    <a class="button primary" href="/download/">Download the plugin</a>
-    <a class="button" href="/quickstart/">Operator quickstart</a>
+    <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+    <a class="button" href="/download/">Get the OBS plugin</a>
   </div>
 </section>`;
 }

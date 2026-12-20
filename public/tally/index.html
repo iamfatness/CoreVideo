@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="/assets/google-tag-manager.js"></script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSHZHBGZ"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoreVideo Tally - On-Air Tally for Panelists' Phones</title>
+  <meta name="description" content="Show every panelist when they are live: red on Program, yellow in Preview, green when clear. One link per show and a PIN for each person.">
+  <meta name="theme-color" content="#111620">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="preload" href="/assets/fonts/SpaceGrotesk-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://corevideo.io/tally/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CoreVideo">
+  <meta property="og:title" content="CoreVideo Tally - On-Air Tally for Panelists' Phones">
+  <meta property="og:description" content="Show every panelist when they are live: red on Program, yellow in Preview, green when clear. One link per show and a PIN for each person.">
+  <meta property="og:image" content="https://corevideo.io/assets/corevideo-share.jpg">
+  <meta property="og:image:alt" content="CoreVideo - Zoom participant video and audio as native OBS Studio sources">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://corevideo.io/tally/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CoreVideo Tally - On-Air Tally for Panelists' Phones">
+  <meta name="twitter:description" content="Show every panelist when they are live: red on Program, yellow in Preview, green when clear. One link per show and a PIN for each person.">
+  <meta name="twitter:image" content="https://corevideo.io/assets/corevideo-share.jpg">
+  <meta name="twitter:image:alt" content="CoreVideo - Zoom participant video and audio as native OBS Studio sources">
+  <link rel="stylesheet" href="/assets/site-shell.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site-nav.js"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "606f185a54e7489bb11a93235343469b"}'></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" ><svg class="mv" viewBox="0 0 32 24" width="28" height="21" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="22" stroke="currentColor" stroke-width="1.2" opacity=".45"/><line x1="2" y1="12" x2="30" y2="12" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="17.4" y="2.6" width="12.8" height="8.6" rx="1.6" fill="#22c86e"/></svg><span>CoreVideo</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <details class="site-menu">
+        <summary>Products<span class="site-chevron" aria-hidden="true"></span></summary>
+        <div class="site-menu-panel">
+          <a href="/obs/">CoreVideo for OBS</a><a href="/pro/">CoreVideo Pro</a><a href="/edge/">CoreVideo Edge</a><a href="/remote/">CoreVideo Remote</a><a href="/tally/" aria-current="page">CoreVideo Tally</a><a href="/comms/">CoreVideo Comms</a><a href="/volt/">Volt</a><a href="/account/">CoreVideo account</a>
+        </div>
+      </details>
+      <a href="/documentation/">Docs</a>
+      <a href="/support/">Support</a>
+    </nav>
+    <a class="site-download" href="/download/">Downloads</a>
+  </div>
+</header>
+  <main class="content" id="main-content" tabindex="-1">
+    <section class="hero product-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">In CoreVideo Pro 1.4 and later &middot; Windows</p>
+    <h1>CoreVideo Tally</h1>
+    <p class="lede">Every panelist knows when they&rsquo;re on. Their phone turns red on Program, yellow in Preview and green when they&rsquo;re clear.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="https://github.com/iamfatness/CoreVideoPro/releases/download/v1.5.0/CoreVideoPro-Setup-v1.5.0.exe">Download CoreVideo Pro</a>
+      <a class="button" href="#set-up">Set it up</a>
+    </div>
+  </div>
+  <figure class="hero-media tally-states" aria-label="The three states a panelist's phone shows">
+    <div class="tally-phone tally-on"><span class="tally-word">On air</span><span class="tally-sub">You are on Program</span></div>
+    <div class="tally-phone tally-ready"><span class="tally-word">Get ready</span><span class="tally-sub">You are in Preview</span></div>
+    <div class="tally-phone tally-off"><span class="tally-word">Off air</span><span class="tally-sub">You are clear</span></div>
+    <figcaption>What a panelist&rsquo;s screen shows. The whole screen takes the colour.</figcaption>
+  </figure>
+</section>
+<section class="link-grid" aria-label="What Tally does">
+  <div><strong>One link for the show</strong><span>Every panelist opens the same link on a phone, tablet or second screen and types their own PIN once.</span></div>
+  <div><strong>Matches by name or link</strong><span>A PIN in someone&rsquo;s Zoom name counts, like &ldquo;Dana 1685&rdquo;, and so does a panelist link on the hands wall. On two devices, Dana is on air if either one is.</span></div>
+  <div><strong>Red means on air</strong><span>After a Take, incoming people stay yellow until the Program frame actually shows them. Red is never early.</span></div>
+  <div><strong>Says when it can&rsquo;t tell</strong><span>WAITING when Pro isn&rsquo;t in a meeting, NO SIGNAL after six seconds without an update, NOT FOUND for a PIN nobody is using. Never a wrong colour.</span></div>
+</section>
+<section id="set-up">
+  <h2>Set it up</h2>
+  <ol>
+    <li>In CoreVideo Pro, open <strong>Settings &rarr; Tally</strong> and turn on <strong>Panelist tally page</strong>.</li>
+    <li>Enter the show name and your tally key. <a href="/support/">Contact support</a> for a tally key.</li>
+    <li>Copy the panelist link and send it with each person&rsquo;s PIN. Settings shows how many screens are watching and when the last update went out.</li>
+  </ol>
+  <p>Tally runs from the Windows app. Companion shows tally per scene, not yet per panelist.</p>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="site-footer-inner">
+    <a class="brand" href="/"><svg class="mv" viewBox="0 0 32 24" width="28" height="21" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="22" rx="4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="2" x2="16" y2="22" stroke="currentColor" stroke-width="1.2" opacity=".45"/><line x1="2" y1="12" x2="30" y2="12" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="17.4" y="2.6" width="12.8" height="8.6" rx="1.6" fill="#22c86e"/></svg><span>CoreVideo</span></a>
+    <nav class="footer-links" aria-label="Products">
+      <a href="/obs/">CoreVideo for OBS</a><a href="/pro/">CoreVideo Pro</a><a href="/edge/">CoreVideo Edge</a><a href="/remote/">CoreVideo Remote</a><a href="/tally/">CoreVideo Tally</a><a href="/comms/">CoreVideo Comms</a><a href="/volt/">Volt</a><a href="/account/">CoreVideo account</a>
+    </nav>
+    <nav class="footer-links" aria-label="Resources">
+      <a href="/download/">Downloads</a>
+      <a href="/quickstart/">Operator quickstart</a>
+      <a href="/documentation/">OBS plugin docs</a>
+      <a href="/pro/documentation/">Pro docs</a>
+      <a href="/support/">Support</a>
+      <a href="https://github.com/iamfatness/CoreVideo">GitHub</a>
+    </nav>
+    <div class="site-footer-end">
+      <span>CoreVideo is independent and is not affiliated with Zoom Video Communications, Inc.</span>
+      <nav aria-label="Legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

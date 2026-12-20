@@ -8,52 +8,62 @@ repo); the site mirrors them.
 
 ## Where it lives
 
-- **`site-assets/site.css`** — the single source of truth for the site's design
-  system (tokens, components, layout). `scripts/build-site.mjs` copies it verbatim
-  to `public/assets/site.css`. Edit the design here, not in the generated output.
+- **`site-assets/site-shell.css`** — tokens (`:root`), fonts, header, footer and
+  navigation. Copied to `public/assets/site-shell.css`.
+- **`site-assets/site.css`** — page components and layouts (homepage multiview,
+  product pages, docs). Copied to `public/assets/site.css`.
 - **`site-assets/fonts/*.woff2`** — self-hosted, Latin-subset app fonts, copied to
   `public/assets/fonts/`. Served under CSP `font-src 'self'`.
 - Brand mark + favicon are generated in `build-site.mjs` (`MULTIVIEW_MARK`,
   `favicon.svg`).
+- `PRODUCT.md` (repo root) holds product truth for site copy: audience,
+  positioning, the status of every CoreVideo tool, and what must not be claimed.
 
-## Tokens (mirror StudioTheme.xaml)
+## Tokens (`site-shell.css`)
 
-| Role | Value |
-|---|---|
-| Background | `#0a0b0c` |
-| Panel / card | `#101315` |
-| Surface (hover) | `#16191b` |
-| Field / screen inset | `#0e1112` |
-| Hairline border | `rgba(255,255,255,0.09)` |
-| Primary text | `#e9edef` |
-| Muted text | `#8b949b` |
-| Dim (mono labels) | `#5c656b` |
-| **Accent (LIVE / brand)** | `#22c86e` on ink `#06170d` |
-| Program / warning (amber) | `#e8a41f` |
-| On-air / record (red) | `#e5433f` |
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#111620` | Page background (navy console) |
+| `--panel` | `#171e2a` | Panels, monitor tiles |
+| `--surface` | `#202a38` | Hover / raised surface |
+| `--field` | `#10151f` | Screen inset (multiview wall ground) |
+| `--line` | `#354050` | Hairline borders, tile bezels |
+| `--tx` | `#f0f3f6` | Primary text |
+| `--mut` | `#aebaca` | Secondary text |
+| `--dim` | `#94a3b6` | Tertiary labels |
+| `--accent` | `#9ce6bb` on `--accent-ink` `#12271d` | Brand, live, primary actions, Available |
+| `--program` | `#f4ba66` | Preview tally (PVW), Beta, yellow tally |
+| `--air` | `#f2766d` | Program tally (PGM), on air |
 
-Radius 8px default (12px cards). No drop shadows — elevation is tonal
-(surface-color steps + hairline borders), matching the app.
+Radius 9px default (6px small, 15px large). No drop shadows: elevation is tonal
+(surface steps + hairline borders), matching the app.
 
 ## Type
 
-- **Space Grotesk** (variable, wght 300–700) — UI/display.
-- **IBM Plex Mono** (400/500/600) — telemetry: nav, eyebrow labels, table
-  headers, tally chips, timecodes, footer. Authored uppercase with wide tracking.
+- **Space Grotesk** (variable, wght 300–700) — UI and display. Kept on purpose:
+  it is the Pro app's face.
+- **IBM Plex Mono** (400/500/600) — telemetry only: monitor bars, crew-seat
+  labels, status chips, timecodes. Uppercase with wide tracking.
 
 ## Signature idioms
 
 - **Multiview brand mark** — 2×2 monitor grid with the top-right tile live-green
   (mirrors `Controls/MultiviewMark.xaml`). Header logo + favicon.
-- **Tally chips** — `.tally-live` (green), `.tally-pgm` (amber), `.tally-air`
-  (red), with pulsing dots — the app's broadcast state semantics.
-- **Console frame** — hero media is wrapped like an operator monitor: a mono
-  bezel bar (tallies + resolution + timecode) over a `--field` screen.
-- **Featured card** — inset green accent rail, like the app's program tally bar.
-- **Mono eyebrow** — green mono uppercase label with a pulsing live dot.
+- **Homepage multiview** (`.mv-wall`) — the homepage is a Pro multiview. Pro is
+  the Program tile (`.mv-pgm`, `--air` border) carrying the headline and the
+  download; the next tool is Preview (`.mv-pvw`, `--program` border); every other
+  tool is a monitor tile with a mono bar (crew seat + status chip) over its name,
+  the job it does in one line, and a sentence of specifics.
+- **Status chips** (`.mv-status-*`) — Available / Free (accent), Beta (program),
+  Coming (dashed, muted), Source install (neutral). Every tool shows its true
+  status; see `PRODUCT.md`.
+- **Tally states** (`.tally-states`) — full-colour phone screens using the tally
+  tokens: `--air` on air, `--program` get ready, `--accent` off air.
+- **Product page hero** — copy beside a real screenshot in a framed
+  `.product-shot`, or an authored figure when no screenshot exists yet.
 
 ## Changing the design
 
-Edit `site-assets/site.css`, run `node scripts/build-site.mjs`, and commit both
+Edit `site-assets/site-shell.css` or `site-assets/site.css`, run `node scripts/build-site.mjs`, and commit both
 the source and regenerated `public/`. To refresh fonts, re-subset from the app's
 `Assets/Fonts/*.ttf` with `python -m fontTools.subset ... --flavor=woff2`.

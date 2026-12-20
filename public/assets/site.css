@@ -409,6 +409,41 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
   table { display: block; overflow-x: auto; }
 }
 
+/* Tally page: the three full-screen states a panelist's phone shows */
+.tally-states {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.tally-phone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  padding: 12px;
+  border: 6px solid var(--panel);
+  border-radius: 22px;
+  text-align: center;
+}
+.tally-on { background: var(--air); color: #2a0b08; }
+.tally-ready { background: var(--program); color: #2b1a02; }
+.tally-off { background: var(--accent); color: var(--accent-ink); }
+.tally-word { font-size: clamp(18px, 2.2vw, 28px); font-weight: 700; letter-spacing: -0.02em; text-transform: uppercase; }
+.tally-sub { font-size: 13px; font-weight: 500; }
+.tally-states figcaption { grid-column: 1 / -1; color: var(--mut); font-size: 14px; }
+
+/* Account page: what one account covers */
+.account-sheet { margin: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--panel); }
+.account-sheet dl { margin: 0; }
+.account-sheet dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 14px 20px; }
+.account-sheet dl > div + div { border-top: 1px solid var(--line); }
+.account-sheet dt { font-weight: 600; }
+.account-sheet dd { margin: 0; color: var(--mut); }
+
 @media (prefers-reduced-motion: reduce) {
   a.mv-tile { transition: none; }
 }

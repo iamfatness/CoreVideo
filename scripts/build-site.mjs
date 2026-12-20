@@ -414,6 +414,7 @@ function tallyPageContent() {
     <li>Enter the show name and your tally key. <a href="/support/">Contact support</a> for a tally key.</li>
     <li>Copy the panelist link and send it with each person&rsquo;s PIN. Settings shows how many screens are watching and when the last update went out.</li>
   </ol>
+  <p><strong>Coming with the <a href="/account/">CoreVideo account</a>:</strong> sign in to CoreVideo Pro and Tally sets itself up for your show. No show name or key to type.</p>
   <p>Tally runs from the Windows app. Companion shows tally per scene, not yet per panelist.</p>
 </section>`;
 }
@@ -438,14 +439,15 @@ function accountPageContent() {
       <div><dt>CoreVideo Edge</dt><dd>Its own seats</dd></div>
       <div><dt>CoreVideo Remote</dt><dd>Unlimited crew</dd></div>
       <div><dt>Volt</dt><dd>One licence per organisation</dd></div>
-      <div><dt>CoreVideo Tally</dt><dd>Included with Pro</dd></div>
+      <div><dt>CoreVideo Tally</dt><dd>Included with Pro, set up when you sign in</dd></div>
       <div><dt>CoreVideo for OBS &middot; ZComms</dt><dd>Free, no licence</dd></div>
     </dl>
   </figure>
 </section>
-<section class="link-grid product-features" aria-label="What the account does">
+<section class="link-grid" aria-label="What the account does">
   <div><strong>Your organisation from day one</strong><span>The first time you sign in, create your organisation or join your team&rsquo;s. Customers and crews live under it.</span></div>
   <div><strong>Move Pro between machines</strong><span>Sign out on one machine and in on another. The licence follows you, including to a cloud machine.</span></div>
+  <div><strong>Everything sets itself up</strong><span>Sign in to Pro once and Tally, Remote and questions for your show connect on their own. No keys to paste.</span></div>
   <div><strong>Never stops a show</strong><span>Licensing is never checked while you are on air.</span></div>
 </section>`;
 }
@@ -586,7 +588,7 @@ function proPageContent() {
     <li>Setup asks for administrator approval once, to register the virtual camera.</li>
     <li>First launch downloads and verifies the media runtime, so it needs internet access.</li>
   </ul>
-  <p>Not in 1.0: macOS, captions, the automatic scene director, and Blackmagic or AJA capture. They are not on this page because they do not ship.</p>
+  <p>Not in ${PRO_LATEST}: macOS, captions, the automatic scene director, and Blackmagic or AJA capture. They are not on this page because they do not ship.</p>
 </section>
 <section>
   <h2>Which one do I use?</h2>
@@ -1366,9 +1368,9 @@ writeText(
   layout(
     {
       title: "CoreVideo Pro",
-      seoTitle: "CoreVideo Pro 1.0 - Zoom Production Studio for Windows",
+      seoTitle: "CoreVideo Pro - Zoom Production Studio for Windows",
       description:
-        "CoreVideo Pro 1.0 for Windows: Zoom guests as 1080p sources, scenes with Take, in-meeting talkback, ISO recording, streaming, NDI and a virtual camera.",
+        "CoreVideo Pro for Windows: 16 sources, 8 Zoom guests at 1080p, scenes with Take, graphics packs, talkback, ISO recording, streaming, NDI and virtual camera.",
       socialImage: screenshotSocialImage(PRO_STUDIO_IMAGE),
     },
     proPageContent(),
@@ -1388,7 +1390,7 @@ writeText(
     {
       title: "CoreVideo Pro Architecture",
       description:
-        "How CoreVideo Pro 1.0 is built: WinUI console, C++ media core, isolated Zoom engine, Direct3D 11 compositor, and recording, ISO, stream, NDI and camera outputs.",
+        "How CoreVideo Pro is built: WinUI console, C++ media core, isolated Zoom engine, Direct3D 11 compositor, and recording, ISO, stream, NDI and camera outputs.",
     },
     proDocsContent(),
     {

@@ -90,6 +90,11 @@ const PRO_RELEASES_LATEST = `${PRO_REPO}/releases/latest`;
 const PRO_RELEASE_TAG = `${PRO_REPO}/releases/tag/v${PRO_VERSION}`;
 const PRO_SETUP = `${PRO_REPO}/releases/download/v${PRO_VERSION}/CoreVideoPro-Setup-v${PRO_VERSION}.exe`;
 const PRO_ANNOUNCEMENT = "/news/corevideo-pro-1-0/";
+// Latest Pro release for the homepage download (PRO_VERSION above stays the
+// 1.0 announcement's version).
+const PRO_LATEST = "1.5.0";
+const PRO_LATEST_TAG = `${PRO_REPO}/releases/tag/v${PRO_LATEST}`;
+const PRO_LATEST_SETUP = `${PRO_REPO}/releases/download/v${PRO_LATEST}/CoreVideoPro-Setup-v${PRO_LATEST}.exe`;
 
 // Pro 1.0 on macOS with eight generated guest feeds in a sample show.
 const PRO_STUDIO_IMAGE = {
@@ -129,9 +134,9 @@ const pages = [
   {
     source: "Home.md",
     title: "CoreVideo",
-    seoTitle: "CoreVideo - Production Tools for Live Zoom Shows",
+    seoTitle: "CoreVideo - Every Seat in the Control Room",
     description:
-      "Production tools for Zoom shows: the CoreVideo OBS plugin, CoreVideo Pro, Edge, ZComms, and Volt for routing, switching, talkback, recording, and publishing.",
+      "CoreVideo is a control-room system for Zoom shows. Pro mixes the show; Remote, Edge, Tally, ZComms and Volt give every crew seat its own tool.",
     output: "index.html",
   },
   {
@@ -256,45 +261,192 @@ const products = [
   { name: "CoreVideo for OBS", path: "/obs/", platform: "Windows and Apple Silicon", description: "Bring Zoom guests into OBS as individual video and audio sources." },
   { name: "CoreVideo Pro", path: "/pro/", platform: "Windows", description: "Switch scenes, record, and stream from a standalone production studio." },
   { name: "CoreVideo Edge", path: "/edge/", platform: "Windows beta", description: "Route and record additional Zoom guests on a second machine." },
+  { name: "CoreVideo Remote", path: "/remote/", platform: "Coming", description: "Run the switcher and the audio mix from a browser, anywhere." },
+  { name: "CoreVideo Tally", path: "/tally/", platform: "With Pro 1.4 and later", description: "Show each panelist on their phone when they are on Program or Preview." },
   { name: "ZComms", path: "/zcomms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
   { name: "Volt", path: "/volt/", platform: "Source installation", description: "Run the rundown, cue clips, and publish from one show session." },
+  { name: "CoreVideo account", path: "/account/", platform: "Coming", description: "One sign-in for your organisation, crew and licences." },
 ];
 
+// Homepage = a Pro multiview. Pro is the Program tile; every other CoreVideo
+// tool is a monitor tile labelled with the crew seat it serves and its status.
+// Status labels must stay true: "Coming" = not usable yet, "Beta" = pre-release.
+const SEAT_TILES = [
+  { seat: "Remote TD · A1", name: "CoreVideo Remote", status: "coming", tally: "pvw", path: "/remote/",
+    title: "Cut the show from anywhere.",
+    body: "Touch multiview, joystick reframing, PFL and loudness meters. In a browser, nothing to install." },
+  { seat: "Engineer", name: "CoreVideo Edge", status: "beta", path: "/edge/",
+    title: "Past eight guests, at full quality.",
+    body: "A second machine joins the meeting on its own Zoom account and feeds Pro over NDI or SRT." },
+  { seat: "Talent", name: "CoreVideo Tally", status: "available", path: "/tally/",
+    title: "Talent knows when they&rsquo;re live.",
+    body: "Red on Program, yellow in Preview, on any phone. One link for the show, a PIN for each person." },
+  { seat: "Producer", name: "ZComms", status: "available", path: "/zcomms/",
+    title: "A voice in their ear, inside Zoom.",
+    body: "Producer talkback and IFB in the meeting your guests already joined." },
+  { seat: "Producer · editor", name: "Volt", status: "source", path: "/volt/",
+    title: "The rundown drives the show.",
+    body: "Stories, approvals and media in one place. Cleared clips go straight to Pro&rsquo;s Preview." },
+  { seat: "OBS streamer", name: "CoreVideo for OBS", status: "free", path: "/obs/",
+    title: "Zoom guests as OBS sources.",
+    body: "Each guest&rsquo;s video and audio as its own source. Windows and Apple Silicon." },
+  { seat: "Owner · admin", name: "CoreVideo account", status: "coming", path: "/account/",
+    title: "One account runs it all.",
+    body: "Your organisation, your crew and every licence, managed at manage.corevideo.io." },
+  { seat: "Pro outputs", name: "CoreVideo Pro", status: "available", path: "/pro/",
+    title: "Stream, record and ISO at once.",
+    body: "RTMP and SRT out, a program recording, a synced recording per guest, NDI and virtual camera." },
+];
+
+const STATUS_LABEL = { available: "Available", beta: "Beta", coming: "Coming", free: "Free", source: "Source install" };
+
+function seatTile({ seat, name, status, tally, title, body, path }) {
+  return `<a class="mv-tile${tally ? ` mv-${tally}` : ""}" href="${path}">
+      <span class="mv-bar"><span class="mv-seat">${tally === "pvw" ? "PVW · " : ""}${seat}</span><span class="mv-status mv-status-${status}">${STATUS_LABEL[status]}</span></span>
+      <span class="mv-body"><span class="mv-name">${name}</span><strong class="mv-title">${title}</strong><span class="mv-copy">${body}</span></span>
+    </a>`;
+}
+
 function homeContent() {
-  return `<section class="suite-hero">
-  <div class="suite-intro">
-    <h1>Make Zoom the core of your show.</h1>
-    <p class="lede">Choose the tools you need to route guests, switch the show, cue talent, and deliver the recording.</p>
-    <div class="hero-actions">
-      <a class="button primary" href="#products">Explore products</a>
-      <a class="button" href="/download/">Get the OBS plugin</a>
+  return `<section class="mv-wall" aria-labelledby="home-heading">
+  <div class="mv-tile mv-pgm">
+    <span class="mv-bar"><span class="mv-seat"><span class="mv-dot" aria-hidden="true"></span>PGM · Director · TD</span><span class="mv-res">CoreVideo Pro · 1080p60</span></span>
+    <div class="mv-pgm-body">
+      <h1 id="home-heading">Every seat in the control room. One system.</h1>
+      <p class="lede">Director, A1, engineer, producer, talent. Each gets a CoreVideo tool, all on the same show, all under one account.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+        <a class="button" href="/pro/">What Pro does</a>
+      </div>
+      <p class="mv-fine">Version ${PRO_LATEST} for Windows. <a href="${PRO_RELEASES_LATEST}">Release notes</a></p>
     </div>
   </div>
-  <figure class="suite-media">
-    <img src="/assets/dynamic-gallery.webp" width="1400" height="776" fetchpriority="high" alt="Six Zoom guests composed from individual camera feeds in OBS">
-    <figcaption><span class="preview-label">Program preview</span><a href="/obs/">Made with CoreVideo for OBS</a></figcaption>
-  </figure>
+  ${SEAT_TILES.map(seatTile).join("\n  ")}
 </section>
-<section class="suite-products" id="products" aria-labelledby="products-heading">
-  <h2 id="products-heading">Choose your CoreVideo tools</h2>
-  <div class="product-grid">
-    ${products.map(({name, path, platform, description}) => `<a class="product-tile" href="${path}">
-      <span class="product-platform">${platform}</span>
-      <h3>${name}</h3>
-      <p>${description}</p>
-      <span class="link-arrow" aria-hidden="true">&nearr;</span>
-    </a>`).join("\n    ")}
+<section class="home-pillars" aria-labelledby="pillars-heading">
+  <h2 id="pillars-heading">Built for what happens after the guests join.</h2>
+  <div class="pillar-grid">
+    <div><h3>The show follows the meeting.</h3><p>The tile wall reflows as guests join and leave. Active-speaker cuts, names straight into lower thirds, and a show that keeps running through breakout rooms.</p></div>
+    <div><h3>Talkback inside the meeting.</h3><p>A 16-channel producer intercom carried in the same Zoom call your guests joined. No second app, no extra hardware.</p></div>
+    <div><h3>Picture and sound on one clock.</h3><p>A 1080p60 GPU pipeline keeps audio and video locked while you stream and record at the same time.</p></div>
+    <div><h3>Every guest recorded. Every frame checked.</h3><p>A synced recording for each guest on the program clock. Before each release, every output is checked frame by frame.</p></div>
   </div>
 </section>
 <section class="start-panel" aria-labelledby="start-heading">
   <div>
-    <h2 id="start-heading">Start with OBS</h2>
-    <p>Install the free plugin and route your first Zoom guest in OBS Studio.</p>
+    <h2 id="start-heading">Start with Pro. Add seats as the crew grows.</h2>
+    <p>Already in OBS? The free plugin brings Zoom guests in as sources today.</p>
   </div>
   <div class="hero-actions">
-    <a class="button primary" href="/download/">Download the plugin</a>
-    <a class="button" href="/quickstart/">Operator quickstart</a>
+    <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+    <a class="button" href="/download/">Get the OBS plugin</a>
   </div>
+</section>`;
+}
+
+// CoreVideo Remote. Status must stay true: the gateway at remote.corevideo.io
+// is live, but it needs a Pro release with the Remote settings, and Program
+// video in the browser is still being connected. Labelled "Coming" until both.
+function remotePageContent() {
+  return `<section class="hero product-hero screenshot-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Coming &middot; runs in any browser</p>
+    <h1>CoreVideo Remote</h1>
+    <p class="lede">Run a CoreVideo Pro show from anywhere. The TD cuts from a touch multiview, the A1 mixes with PFL and loudness meters, and the venue opens no ports.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+      <a class="button" href="#how-it-connects">How it connects</a>
+    </div>
+    <p class="product-utility"><span>Not available yet. It ships with an upcoming CoreVideo Pro release.</span></p>
+  </div>
+  <figure class="hero-media product-shot">
+    <img src="/assets/remote-td-demo.webp" width="1440" height="900" alt="Remote TD page: Preview and Program monitors, eight source tiles, scene buttons, transition controls, lower thirds and the Q&amp;A queue">
+    <figcaption>The TD page in a demo session with synthetic show content</figcaption>
+  </figure>
+</section>
+<section class="link-grid" aria-label="What Remote does">
+  <div><strong>Touch the multiview</strong><span>Tap a scene to put it in Preview, tap again to Take it. Cut, Auto, transitions and fade to black sit on one rail.</span></div>
+  <div><strong>Reframe with a joystick</strong><span>Move a guest inside their box with eased, predictable moves. Changes stay on Preview until you apply them on air.</span></div>
+  <div><strong>An A1 page of its own</strong><span>Faders, mutes and PFL into your own headphones, with loudness meters for every strip. Remote PFL never changes the headphones at the venue.</span></div>
+  <div><strong>Lower thirds and Q&amp;A</strong><span>Take lower thirds in and out and run the approved question queue. Scenes and graphics are built in Pro; Remote runs them.</span></div>
+</section>
+<section id="how-it-connects">
+  <h2>How it connects</h2>
+  <p>CoreVideo Pro dials out to the Remote service over a secure WebSocket, so the venue opens no ports and needs no VPN. The crew opens <strong>remote.corevideo.io</strong> in a browser and signs in with Google.</p>
+  <ul>
+    <li>The show&rsquo;s admin authorises each account and gives it one role: TD, A1, A2, graphics or producer.</li>
+    <li>One person holds the switcher at a time. A Companion or Stream Deck at the venue always outranks a remote operator.</li>
+    <li>Program and multiview video reach the browser over WebRTC. That part is still being connected.</li>
+    <li>Remote crew seats will be unlimited with a <a href="/account/">CoreVideo account</a>.</li>
+  </ul>
+</section>`;
+}
+
+// CoreVideo Tally: the panelist tally page that shipped in Pro 1.4.0 (#1426).
+function tallyPageContent() {
+  return `<section class="hero product-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">In CoreVideo Pro 1.4 and later &middot; Windows</p>
+    <h1>CoreVideo Tally</h1>
+    <p class="lede">Every panelist knows when they&rsquo;re on. Their phone turns red on Program, yellow in Preview and green when they&rsquo;re clear.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+      <a class="button" href="#set-up">Set it up</a>
+    </div>
+  </div>
+  <figure class="hero-media tally-states" aria-label="The three states a panelist's phone shows">
+    <div class="tally-phone tally-on"><span class="tally-word">On air</span><span class="tally-sub">You are on Program</span></div>
+    <div class="tally-phone tally-ready"><span class="tally-word">Get ready</span><span class="tally-sub">You are in Preview</span></div>
+    <div class="tally-phone tally-off"><span class="tally-word">Off air</span><span class="tally-sub">You are clear</span></div>
+    <figcaption>What a panelist&rsquo;s screen shows. The whole screen takes the colour.</figcaption>
+  </figure>
+</section>
+<section class="link-grid" aria-label="What Tally does">
+  <div><strong>One link for the show</strong><span>Every panelist opens the same link on a phone, tablet or second screen and types their own PIN once.</span></div>
+  <div><strong>Matches by name or link</strong><span>A PIN in someone&rsquo;s Zoom name counts, like &ldquo;Dana 1685&rdquo;, and so does a panelist link on the hands wall. On two devices, Dana is on air if either one is.</span></div>
+  <div><strong>Red means on air</strong><span>After a Take, incoming people stay yellow until the Program frame actually shows them. Red is never early.</span></div>
+  <div><strong>Says when it can&rsquo;t tell</strong><span>WAITING when Pro isn&rsquo;t in a meeting, NO SIGNAL after six seconds without an update, NOT FOUND for a PIN nobody is using. Never a wrong colour.</span></div>
+</section>
+<section id="set-up">
+  <h2>Set it up</h2>
+  <ol>
+    <li>In CoreVideo Pro, open <strong>Settings &rarr; Tally</strong> and turn on <strong>Panelist tally page</strong>.</li>
+    <li>Enter the show name and your tally key. <a href="/support/">Contact support</a> for a tally key.</li>
+    <li>Copy the panelist link and send it with each person&rsquo;s PIN. Settings shows how many screens are watching and when the last update went out.</li>
+  </ol>
+  <p>Tally runs from the Windows app. Companion shows tally per scene, not yet per panelist.</p>
+</section>`;
+}
+
+// CoreVideo account: approved platform (spec merged 2026-12-19), not live.
+// Everything here is labelled Coming; no prices until billing ships.
+function accountPageContent() {
+  return `<section class="hero product-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Coming</p>
+    <h1>One CoreVideo account</h1>
+    <p class="lede">Sign in once at <strong>manage.corevideo.io</strong> to run your organisation: your crew, your machines and every licence, across every CoreVideo tool.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+      <a class="button" href="/support/">Ask a question</a>
+    </div>
+    <p class="product-utility"><span>Not available yet. Each tool signs in on its own today.</span></p>
+  </div>
+  <figure class="hero-media account-sheet" aria-label="What one account covers">
+    <dl>
+      <div><dt>CoreVideo Pro</dt><dd>A licence per machine that moves with you</dd></div>
+      <div><dt>CoreVideo Edge</dt><dd>Its own seats</dd></div>
+      <div><dt>CoreVideo Remote</dt><dd>Unlimited crew</dd></div>
+      <div><dt>Volt</dt><dd>One licence per organisation</dd></div>
+      <div><dt>CoreVideo Tally</dt><dd>Included with Pro</dd></div>
+      <div><dt>CoreVideo for OBS &middot; ZComms</dt><dd>Free, no licence</dd></div>
+    </dl>
+  </figure>
+</section>
+<section class="link-grid product-features" aria-label="What the account does">
+  <div><strong>Your organisation from day one</strong><span>The first time you sign in, create your organisation or join your team&rsquo;s. Customers and crews live under it.</span></div>
+  <div><strong>Move Pro between machines</strong><span>Sign out on one machine and in on another. The licence follows you, including to a cloud machine.</span></div>
+  <div><strong>Never stops a show</strong><span>Licensing is never checked while you are on air.</span></div>
 </section>`;
 }
 
@@ -353,10 +505,10 @@ function proPageContent() {
     <h1>CoreVideo Pro</h1>
     <p class="lede">Switch a Zoom production from one console. Route participant video and audio, cue talent privately, and send Program to recording, streaming, NDI, and a Windows virtual camera.</p>
     <div class="hero-actions">
-      <a class="button primary" href="${PRO_RELEASES_LATEST}">Download for Windows</a>
+      <a class="button primary" href="${PRO_LATEST_SETUP}">Download Pro ${PRO_LATEST} for Windows</a>
       <a class="button" href="/pro/documentation/">Pro documentation</a>
     </div>
-    <p class="product-utility"><a href="${PRO_ANNOUNCEMENT}">What&rsquo;s in 1.0</a><a href="${PRO_REPO}">GitHub repository</a></p>
+    <p class="product-utility"><a href="${PRO_LATEST_TAG}">What&rsquo;s new in ${PRO_LATEST}</a><a href="${PRO_ANNOUNCEMENT}">The 1.0 announcement</a><a href="${PRO_REPO}">GitHub repository</a></p>
   </div>
   ${productScreenshot(PRO_STUDIO_IMAGE, "Studio on macOS with eight AI-generated guest feeds in a sample show")}
 </section>
@@ -367,24 +519,26 @@ function proPageContent() {
   <div><strong>Every output at once</strong><span>Program recording, per-guest ISO recordings, an SRT or RTMP stream, NDI with an optional graphics key, and the &ldquo;CoreVideo Pro Camera&rdquo; for Zoom, Teams or OBS.</span></div>
 </section>
 <section>
-  <h2>What ships in 1.0</h2>
+  <h2>What&rsquo;s in Pro ${PRO_LATEST}</h2>
   <div class="feature-set">
     <div>
       <h3>Sources</h3>
       <ul>
+        <li>Up to 16 sources on the wall: 8 Zoom guests, plus NDI, SRT, RTMP and local inputs</li>
         <li>Zoom participants as separate 1080p video and audio sources</li>
-        <li>Webcams and capture cards</li>
-        <li>Screen and window capture</li>
-        <li>Local video clips and stills</li>
+        <li>Webcams, capture cards, screen and window capture</li>
+        <li>Local video clips and stills, in sync with their audio</li>
+        <li>Built-in SMPTE colour bars with a 1 kHz tone</li>
       </ul>
     </div>
     <div>
       <h3>Production</h3>
       <ul>
-        <li>Scenes with Preview, Program and Take</li>
-        <li>CoreVideo Tiles: guests composed into one styled gallery</li>
-        <li>A multiviewer with Program and Preview tally</li>
-        <li>Graphics playout with a built-in designer, and lower thirds</li>
+        <li>Scenes with Preview, Program and Take, plus a Smart move transition</li>
+        <li>CoreVideo Tiles: guests composed into one styled gallery, with Tile names</li>
+        <li>Seven graphics style packs, each with its own motion, and a show colour palette</li>
+        <li>A Graphics Designer that redraws live, lower thirds, crawls and a Q&amp;A queue</li>
+        <li>A multiviewer with Program and Preview tally, and <a href="/tally/">CoreVideo Tally</a> for panelists&rsquo; phones</li>
       </ul>
     </div>
     <div>
@@ -410,6 +564,7 @@ function proPageContent() {
         <li>Program and per-guest ISO MP4s on hardware encoders</li>
         <li>SRT with GPU-direct HEVC or H.264, and RTMP</li>
         <li>NDI output on its own switch, plus an NDI graphics key (fill and key)</li>
+        <li>Every output on the BT.709 HD colour standard, and labelled</li>
         <li>Recording resumes on its own if the media engine restarts</li>
       </ul>
     </div>
@@ -453,7 +608,7 @@ function proPageContent() {
 // that is what shipped, so it now describes the product people can install.
 function proDocsContent() {
   return `<h1>CoreVideo Pro Architecture</h1>
-<p>How CoreVideo Pro ${PRO_VERSION} is put together on Windows. The as-built detail, with the evidence behind each capability, lives in the <a href="${PRO_REPO}#readme">project README</a>. For the OBS plugin&apos;s internals, see the <a href="/core-plugin/">Core Plugin guide</a>.</p>
+<p>How CoreVideo Pro ${PRO_LATEST} is put together on Windows. The as-built detail, with the evidence behind each capability, lives in the <a href="${PRO_REPO}#readme">project README</a>. For the OBS plugin&apos;s internals, see the <a href="/core-plugin/">Core Plugin guide</a>.</p>
 <h2>Three processes</h2>
 <ul>
 <li><strong>The operator console</strong> is a native WinUI 3 app on .NET 9. It owns no real-time media: it sends production commands and draws the program, preview and multiviewer from shared GPU textures.</li>
@@ -470,7 +625,7 @@ function proDocsContent() {
 <h2>Comms</h2>
 <p>Talkback rides the Zoom Meeting SDK&apos;s private talkback channels, so the operator speaks to chosen people in the meeting without the room hearing. Private comms keeps the operator&apos;s own meeting audio silent.</p>
 <h2>How a release is qualified</h2>
-<p>Before a release, the installed build runs a 30-minute outputs soak in which every output is judged frame by frame by a picture identity stamped into Program, alongside a clean-machine install test. The ${PRO_VERSION} results are in the <a href="${PRO_RELEASE_TAG}">release notes</a>.</p>`;
+<p>Before a release, the installed build runs a 30-minute outputs soak in which every output is judged frame by frame by a picture identity stamped into Program, alongside a clean-machine install test. The ${PRO_LATEST} results are in the <a href="${PRO_LATEST_TAG}">release notes</a>.</p>`;
 }
 
 // The CoreVideo Pro 1.0 announcement. Leads with the four pillars the owner
@@ -626,7 +781,7 @@ function zcommsPageContent() {
 </section>
 <section>
   <h2>Where it fits</h2>
-  <p>ZComms and CoreVideo are separate products that came out of the same problem &mdash; running a real show inside somebody else&apos;s Zoom meeting &mdash; and they share the Zoom Meeting SDK and the same sign-in broker. ZComms is the standalone desk: it is what you run when the intercom is the job, on its own machine or beside a switcher that has nothing to do with Zoom.</p>
+  <p>ZComms is its own app and shares the Zoom Meeting SDK and the sign-in broker with the rest of CoreVideo. It is the standalone desk: what you run when the intercom is the job, on its own machine or beside a switcher that has nothing to do with Zoom.</p>
   <p>The <a href="/core-plugin/">CoreVideo plugin</a> includes a Zoom Talkback dock on Windows (v0.1.45 and later), for operators keying talent from OBS. macOS talkback is unavailable. ZComms provides a separate operator position and feeds from a larger comms system.</p>
   <table>
     <thead><tr><th>Product</th><th>Form factor</th><th>Talkback</th></tr></thead>
@@ -1303,6 +1458,54 @@ writeText(
   ),
 );
 
+writeText(
+  "remote/index.html",
+  layout(
+    {
+      title: "CoreVideo Remote",
+      seoTitle: "CoreVideo Remote - Run Your Zoom Show From a Browser",
+      description:
+        "Coming: run a CoreVideo Pro show from any browser. Touch multiview switching, joystick reframing, and an A1 page with PFL and loudness meters.",
+      socialImage: {
+        image: `${PRIMARY_ORIGIN}/assets/remote-td-demo.webp`,
+        imageAlt: "CoreVideo Remote TD page in a demo session",
+        imageWidth: 1440,
+        imageHeight: 900,
+      },
+    },
+    remotePageContent(),
+    { home: true, canonical: canonicalUrl("remote/index.html") },
+  ),
+);
+
+writeText(
+  "tally/index.html",
+  layout(
+    {
+      title: "CoreVideo Tally",
+      seoTitle: "CoreVideo Tally - On-Air Tally for Panelists' Phones",
+      description:
+        "Show every panelist when they are live: red on Program, yellow in Preview, green when clear. One link per show and a PIN for each person.",
+    },
+    tallyPageContent(),
+    { home: true, canonical: canonicalUrl("tally/index.html") },
+  ),
+);
+
+writeText(
+  "account/index.html",
+  layout(
+    {
+      title: "CoreVideo account",
+      seoTitle: "CoreVideo Account - One Sign-In for Your Crew and Licences",
+      description:
+        "Coming: one CoreVideo account at manage.corevideo.io for your organisation, crew, machines and every licence across CoreVideo tools.",
+    },
+    accountPageContent(),
+    { home: true, canonical: canonicalUrl("account/index.html") },
+  ),
+);
+
 // ZComms has its own repository and release cadence.
 writeText(
   "zcomms/index.html",
@@ -1510,6 +1713,7 @@ for (const name of [
   "dynamic-gallery.webp",
   "edge-routing.png",
   "volt-rundown.png",
+  "remote-td-demo.webp",
   PRO_STUDIO_IMAGE.file,
   ZCOMMS_PANEL_IMAGE.file,
 ]) {

@@ -1654,10 +1654,13 @@ from `scripts/build-site.mjs` — never hand-edit `public/`.
 
 ## CoreVideo Pro 1.0 on the site (2026-11-12)
 
-Pro ships from `iamfatness/CoreVideoPro`; `PRO_VERSION` and the `PRO_*` URLs in
-`scripts/build-site.mjs` are its only coupling. The announcement
-(`/news/corevideo-pro-1-0/`) pins the 1.0.0 installer on purpose; every other
-Pro download button uses releases/latest. `/pro/` and `/pro/documentation/`
+Pro ships from `iamfatness/CoreVideoPro`; `PRO_VERSION`, `PRO_LATEST` and the
+`PRO_*` URLs in `scripts/build-site.mjs` are its only coupling. The announcement
+(`/news/corevideo-pro-1-0/`) pins the 1.0.0 installer (`PRO_VERSION`) on purpose.
+The homepage, `/pro/`, `/remote/`, `/tally/` and `/account/` download buttons pin
+`PRO_LATEST` (`PRO_LATEST_SETUP`), and `/pro/` lists what is in that release:
+**bump `PRO_LATEST` and the `/pro/` feature list together on every Pro release**
+(`check-site-downloads.mjs` fails the deploy if the pinned installer is missing). `/pro/` and `/pro/documentation/`
 describe only what the CoreVideoPro README marks proven or shipped. The Pro
 hero shows the real Studio on macOS with eight AI-generated guest feeds
 rendered through the local test engine. The ZComms hero shows the released `v0.1.14`
@@ -1666,6 +1669,25 @@ panel rendered with sample participant and channel state.
 Every `<pre>` and `<table>` gets `tabindex="0"` at the single write point
 (`focusableScrollRegions()` in `writeText`), because they scroll inside
 themselves on phones and a scrolling region must be keyboard-reachable.
+
+## The CoreVideo system homepage (2026-12-19)
+
+The site presents CoreVideo as one system (owner ruling 2026-12-19): CoreVideo is
+the umbrella, Pro is the hub, and Remote, Edge, Tally, ZComms, Volt, CoreVideo for
+OBS and the CoreVideo account are named members. Product truth for all copy
+(audience, positioning, each tool's status, what must not be claimed) is in
+`PRODUCT.md`; the design direction is in `.impeccable/surfaces/` and the visual
+system in `docs/SITE_DESIGN.md`.
+
+- **Homepage** = a Pro multiview (`homeContent()`, `SEAT_TILES`). Every tile names
+  a crew seat, links to that tool's page and carries its true status chip. When a
+  tool's status changes (Remote ships, the account launches, Edge leaves beta),
+  update its `SEAT_TILES` entry, its `products` entry and its page together.
+- **ZComms keeps its name** (owner 2026-12-19: "I like zcomms"). It is a member
+  of the CoreVideo system under its own name, at `/zcomms/`.
+- **`/remote/`, `/tally/`, `/account/`** describe Remote (Coming), Tally (ships in
+  Pro 1.4+) and the account (Coming). The Remote hero is a screenshot of the TD
+  page from the `cvp-remote-design` prototype with synthetic demo content.
 
 ## Site analytics (2026-10-26)
 

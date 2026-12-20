@@ -109,7 +109,7 @@ const ZCOMMS_PANEL_IMAGE = {
   file: "zcomms-talkback-0-1-14.webp",
   width: 2000,
   height: 1280,
-  alt: "CoreVideo Comms talkback panel showing All Call, named talk keys, an active on-air key, and the operator microphone meter",
+  alt: "ZComms talkback panel showing All Call, named talk keys, an active on-air key, and the operator microphone meter",
 };
 
 // GitHub's releases/latest excludes prereleases. Keep Edge's beta tag explicit.
@@ -136,7 +136,7 @@ const pages = [
     title: "CoreVideo",
     seoTitle: "CoreVideo - Every Seat in the Control Room",
     description:
-      "CoreVideo is a control-room system for Zoom shows. Pro mixes the show; Remote, Edge, Tally, Comms and Volt give every crew seat its own tool.",
+      "CoreVideo is a control-room system for Zoom shows. Pro mixes the show; Remote, Edge, Tally, ZComms and Volt give every crew seat its own tool.",
     output: "index.html",
   },
   {
@@ -263,7 +263,7 @@ const products = [
   { name: "CoreVideo Edge", path: "/edge/", platform: "Windows beta", description: "Route and record additional Zoom guests on a second machine." },
   { name: "CoreVideo Remote", path: "/remote/", platform: "Coming", description: "Run the switcher and the audio mix from a browser, anywhere." },
   { name: "CoreVideo Tally", path: "/tally/", platform: "With Pro 1.4 and later", description: "Show each panelist on their phone when they are on Program or Preview." },
-  { name: "CoreVideo Comms", path: "/comms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
+  { name: "ZComms", path: "/zcomms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
   { name: "Volt", path: "/volt/", platform: "Source installation", description: "Run the rundown, cue clips, and publish from one show session." },
   { name: "CoreVideo account", path: "/account/", platform: "Coming", description: "One sign-in for your organisation, crew and licences." },
 ];
@@ -281,7 +281,7 @@ const SEAT_TILES = [
   { seat: "Talent", name: "CoreVideo Tally", status: "available", path: "/tally/",
     title: "Talent knows when they&rsquo;re live.",
     body: "Red on Program, yellow in Preview, on any phone. One link for the show, a PIN for each person." },
-  { seat: "Producer", name: "CoreVideo Comms", status: "available", path: "/comms/",
+  { seat: "Producer", name: "ZComms", status: "available", path: "/zcomms/",
     title: "A voice in their ear, inside Zoom.",
     body: "Producer talkback and IFB in the meeting your guests already joined." },
   { seat: "Producer · editor", name: "Volt", status: "source", path: "/volt/",
@@ -439,7 +439,7 @@ function accountPageContent() {
       <div><dt>CoreVideo Remote</dt><dd>Unlimited crew</dd></div>
       <div><dt>Volt</dt><dd>One licence per organisation</dd></div>
       <div><dt>CoreVideo Tally</dt><dd>Included with Pro</dd></div>
-      <div><dt>CoreVideo for OBS &middot; Comms</dt><dd>Free, no licence</dd></div>
+      <div><dt>CoreVideo for OBS &middot; ZComms</dt><dd>Free, no licence</dd></div>
     </dl>
   </figure>
 </section>
@@ -590,12 +590,12 @@ function proPageContent() {
 </section>
 <section>
   <h2>Which one do I use?</h2>
-  <p>Already run your shows in OBS? The free <a href="/core-plugin/">OBS plugin</a> brings clean Zoom participants into the OBS you already have. Need only talkback, with its own operator? <a href="/comms/">CoreVideo Comms</a> is the standalone desk. Want the whole studio in one app? That is CoreVideo Pro.</p>
+  <p>Already run your shows in OBS? The free <a href="/core-plugin/">OBS plugin</a> brings clean Zoom participants into the OBS you already have. Need only talkback, with its own operator? <a href="/zcomms/">ZComms</a> is the standalone desk. Want the whole studio in one app? That is CoreVideo Pro.</p>
   <table>
     <thead><tr><th>Product</th><th>Form factor</th><th>Best for</th></tr></thead>
     <tbody>
       <tr><td><strong>CoreVideo</strong> &mdash; Free, available now</td><td>OBS Studio plugin</td><td>Operators already running shows in OBS who want clean Zoom participants as native sources, ISO recording, an Active Speaker Director, and Stream Deck control.</td></tr>
-      <tr><td><strong>CoreVideo Comms</strong> &mdash; Available now</td><td>Standalone Windows app</td><td>Productions that need talkback: named keys into Zoom&apos;s private talkback channels, with its own operator position. See <a href="/comms/">CoreVideo Comms</a>.</td></tr>
+      <tr><td><strong>ZComms</strong> &mdash; Available now</td><td>Standalone Windows app</td><td>Productions that need talkback: named keys into Zoom&apos;s private talkback channels, with its own operator position. See <a href="/zcomms/">ZComms</a>.</td></tr>
       <tr><td><strong>CoreVideo Pro</strong> &mdash; 1.0, available now</td><td>Standalone Windows app</td><td>Producers who want a dedicated studio: Zoom guests, cameras, screens and media in scenes, talkback, and every output from one console.</td></tr>
     </tbody>
   </table>
@@ -675,21 +675,21 @@ function proAnnouncementContent() {
 <p>Found a problem? Diagnostics &rarr; Export support bundle collects redacted logs, and <a href="${PRO_REPO}/issues">GitHub issues</a> is where to report it.</p>`;
 }
 
-function commsPageContent() {
+function zcommsPageContent() {
   return `<section class="hero product-hero screenshot-hero">
   <div class="hero-copy">
     <p class="eyebrow">Talkback and IFB station for Windows</p>
-    <h1>CoreVideo Comms</h1>
+    <h1>ZComms</h1>
     <p class="lede">Cue talent privately during a Zoom production. Assign named keys to people or groups and connect feeds from a console or intercom.</p>
     <div class="hero-actions">
       <a class="button primary" href="${ZCOMMS_RELEASES_LATEST}">Download for Windows</a>
       <a class="button" href="#how-it-works">How talkback works</a>
     </div>
-    <p class="product-utility"><span>Formerly ZComms: the Windows app still carries that name.</span><a href="${ZCOMMS_REPO}">GitHub repository</a></p>
+    <p class="product-utility"><a href="${ZCOMMS_REPO}">GitHub repository</a></p>
   </div>
-  ${productScreenshot(ZCOMMS_PANEL_IMAGE, "The Comms talkback panel (v0.1.14) in a sample session")}
+  ${productScreenshot(ZCOMMS_PANEL_IMAGE, "ZComms v0.1.14 talkback panel in a sample session")}
 </section>
-<section class="link-grid" aria-label="What CoreVideo Comms does">
+<section class="link-grid" aria-label="What ZComms does">
   <div><strong>A named key per person</strong><span>Every talkback-capable participant gets a standing channel of their own, and the key wears their name. ALL CALL spans the panel; latch makes a press stick.</span></div>
   <div><strong>Private talkback</strong><span>Only the selected guests hear you. Their meeting audio drops while you&rsquo;re keyed and returns to its normal level when you release.</span></div>
   <div><strong>Extern feeds</strong><span>Latch one channel &mdash; or a stereo pair &mdash; of a multichannel interface into a talkback channel, so a larger intercom, a console bus, or a Dante feed uses Zoom as its last mile.</span></div>
@@ -697,8 +697,8 @@ function commsPageContent() {
 </section>
 <section>
   <h2 id="how-it-works">How a key reaches one ear</h2>
-  <p>Zoom&apos;s Meeting SDK carries a talkback path alongside the meeting floor: up to <strong>16 channels</strong>, each holding up to <strong>10 people</strong>, addressed independently of the room. CoreVideo Comms provisions the whole bank once when it joins and then assigns people to it &mdash; keying selects a channel, it never tears one down and rebuilds it. Your voice goes down the channel you keyed and nowhere else; the meeting mic stays open, because Zoom requires an open mic to deliver talkback at all, but it is fed nothing, so the room stays silent. That is a pure SDK arrangement &mdash; no audio driver is installed and no loopback device is created.</p>
-  <figure class="doc-image"><img src="/comms/images/comms-signal-path.svg" alt="CoreVideo Comms signal path diagram: the operator microphone runs through input gain, a limiter, a ramped push-to-talk envelope, echo cancellation, and a sidetone tap, and is sent to one Zoom talkback channel that reaches only that channel's members; an extern feed from a multichannel interface can be latched into a channel alongside it, while the meeting mic is held open but fed nothing so the meeting floor hears nothing."></figure>
+  <p>Zoom&apos;s Meeting SDK carries a talkback path alongside the meeting floor: up to <strong>16 channels</strong>, each holding up to <strong>10 people</strong>, addressed independently of the room. ZComms provisions the whole bank once when it joins and then assigns people to it &mdash; keying selects a channel, it never tears one down and rebuilds it. Your voice goes down the channel you keyed and nowhere else; the meeting mic stays open, because Zoom requires an open mic to deliver talkback at all, but it is fed nothing, so the room stays silent. That is a pure SDK arrangement &mdash; no audio driver is installed and no loopback device is created.</p>
+  <figure class="doc-image"><img src="/zcomms/images/zcomms-signal-path.svg" alt="ZComms signal path diagram: the operator microphone runs through input gain, a limiter, a ramped push-to-talk envelope, echo cancellation, and a sidetone tap, and is sent to one Zoom talkback channel that reaches only that channel's members; an extern feed from a multichannel interface can be latched into a channel alongside it, while the meeting mic is held open but fed nothing so the meeting floor hears nothing."></figure>
   <p>Members of the channel you key are <em>ducked</em> rather than muted: their meeting audio drops under your voice and comes back to unity the moment you release, so talent never loses the room. The duck is gated on the signal actually present, not on the state of the key &mdash; a latched extern feed that happens to be silent leaves the room at full level.</p>
 </section>
 <section>
@@ -736,7 +736,7 @@ function commsPageContent() {
       <h3>Capture chain</h3>
       <ul>
         <li>Input gain, look-ahead limiter, then a ramped PTT envelope &mdash; edges ramp, they do not gate</li>
-        <li>Echo cancellation referenced against Comms&apos; own monitor output, defeatable</li>
+        <li>Echo cancellation referenced against ZComms&apos; own monitor output, defeatable</li>
         <li>Sidetone tapped after the envelope, so it monitors what is actually being sent</li>
         <li>Device pickers that switch live, plus a built-in test tone</li>
       </ul>
@@ -765,28 +765,28 @@ function commsPageContent() {
   <h2>What it needs</h2>
   <ul>
     <li><strong>Windows 10 or Windows 11</strong> (x64). The installer is per-user and needs no administrator rights; the Zoom Meeting SDK ships inside it. There is no macOS build yet.</li>
-    <li><strong>A Zoom account you can sign in with.</strong> CoreVideo Comms joins as you, through the same OAuth broker CoreVideo uses. There are no anonymous joins.</li>
+    <li><strong>A Zoom account you can sign in with.</strong> ZComms joins as you, through the same OAuth broker CoreVideo uses. There are no anonymous joins.</li>
     <li><strong>Panelists on a native Zoom client</strong>, desktop or mobile, with nothing installed on their side. The Zoom <em>web</em> client cannot receive talkback at all &mdash; the panel labels those people rather than pretending the key works.</li>
     <li><strong>A headset on the operator position</strong> is still best practice, echo cancellation notwithstanding.</li>
   </ul>
 </section>
 <section>
   <h2>Early software, honestly</h2>
-  <p>CoreVideo Comms is at <strong>v${ZCOMMS_VERSION}</strong> and is early. Talkback delivery, channel isolation, the duck behaviour, and breakout awareness have all been verified in real meetings. <strong>Extern feeds have not yet been proven in a live meeting</strong> &mdash; they are covered by unit tests and bench-verified against real hardware, but the in-meeting gates are still open. Expect rough edges, and please report them on the <a href="${ZCOMMS_REPO}/issues">issue tracker</a>.</p>
+  <p>ZComms is at <strong>v${ZCOMMS_VERSION}</strong> and is early. Talkback delivery, channel isolation, the duck behaviour, and breakout awareness have all been verified in real meetings. <strong>Extern feeds have not yet been proven in a live meeting</strong> &mdash; they are covered by unit tests and bench-verified against real hardware, but the in-meeting gates are still open. Expect rough edges, and please report them on the <a href="${ZCOMMS_REPO}/issues">issue tracker</a>.</p>
   <p>The build is <strong>not code-signed</strong>, so Windows SmartScreen warns the first time you run the installer &mdash; &quot;More info&quot;, then &quot;Run anyway&quot;. Signing is waiting on a developer account, not on a decision.</p>
   <div class="hero-actions">
-    <a class="button primary" href="${ZCOMMS_RELEASES_LATEST}">Download CoreVideo Comms for Windows</a>
+    <a class="button primary" href="${ZCOMMS_RELEASES_LATEST}">Download ZComms for Windows</a>
     <a class="button" href="${ZCOMMS_REPO}">Source &amp; release notes</a>
   </div>
 </section>
 <section>
   <h2>Where it fits</h2>
-  <p>CoreVideo Comms began as ZComms, its own app, and shares the Zoom Meeting SDK and the sign-in broker with the rest of CoreVideo. It is the standalone desk: what you run when the intercom is the job, on its own machine or beside a switcher that has nothing to do with Zoom.</p>
-  <p>The <a href="/core-plugin/">CoreVideo plugin</a> includes a Zoom Talkback dock on Windows (v0.1.45 and later), for operators keying talent from OBS. macOS talkback is unavailable. CoreVideo Comms provides a separate operator position and feeds from a larger comms system.</p>
+  <p>ZComms is its own app and shares the Zoom Meeting SDK and the sign-in broker with the rest of CoreVideo. It is the standalone desk: what you run when the intercom is the job, on its own machine or beside a switcher that has nothing to do with Zoom.</p>
+  <p>The <a href="/core-plugin/">CoreVideo plugin</a> includes a Zoom Talkback dock on Windows (v0.1.45 and later), for operators keying talent from OBS. macOS talkback is unavailable. ZComms provides a separate operator position and feeds from a larger comms system.</p>
   <table>
     <thead><tr><th>Product</th><th>Form factor</th><th>Talkback</th></tr></thead>
     <tbody>
-      <tr><td><strong>CoreVideo Comms</strong></td><td>Standalone Windows app</td><td>The whole product &mdash; a full desk, extern feeds, and its own operator position. Shipping now.</td></tr>
+      <tr><td><strong>ZComms</strong></td><td>Standalone Windows app</td><td>The whole product &mdash; a full desk, extern feeds, and its own operator position. Shipping now.</td></tr>
       <tr><td><strong>CoreVideo</strong> for OBS</td><td>OBS Studio plugin</td><td>A Zoom Talkback dock beside the video routing, for the operator already cutting the show in OBS. Windows, v0.1.45 and later; unavailable on macOS.</td></tr>
       <tr><td><strong>CoreVideo Pro</strong></td><td>Standalone Windows app</td><td>The Comms page inside the production studio, for the operator running the whole show from Pro. Shipping in <a href="${PRO_ANNOUNCEMENT}">version 1.0</a>.</td></tr>
     </tbody>
@@ -1129,7 +1129,7 @@ function downloadPageContent() {
   <ul class="other-products">
     <li><a href="/pro/">CoreVideo Pro</a><span>Standalone studio for Windows</span></li>
     <li><a href="/edge/">CoreVideo Edge</a><span>Windows beta installer and portable ZIP</span></li>
-    <li><a href="/comms/">CoreVideo Comms</a><span>Talkback and IFB for Windows</span></li>
+    <li><a href="/zcomms/">ZComms</a><span>Talkback and IFB for Windows</span></li>
     <li><a href="/volt/">Volt</a><span>Source installation and operations guide</span></li>
   </ul>
 </section>`;
@@ -1170,18 +1170,18 @@ function pluginJsonLd() {
 // Structured data for ZComms. Windows-only and no price claim: the product
 // carries no announced pricing, and an invented price-0 offer would be a
 // commitment the site is not in a position to make.
-function commsJsonLd() {
+function zcommsJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "CoreVideo Comms",
+    name: "ZComms",
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "Intercom / talkback station",
     operatingSystem: "Windows 10, Windows 11",
     softwareVersion: ZCOMMS_VERSION,
     description:
       "Standalone Windows talkback and IFB station for Zoom productions: named talk keys over the Zoom Meeting SDK's private talkback channels, extern feeds from a multichannel interface, and breakout-aware routing.",
-    url: `${PRIMARY_ORIGIN}/comms/`,
+    url: `${PRIMARY_ORIGIN}/zcomms/`,
     downloadUrl: ZCOMMS_RELEASES_LATEST,
     image: screenshotSocialImage(ZCOMMS_PANEL_IMAGE).image,
   };
@@ -1506,34 +1506,34 @@ writeText(
   ),
 );
 
-// CoreVideo Comms (formerly ZComms) has its own repository and release cadence.
+// ZComms has its own repository and release cadence.
 writeText(
-  "comms/index.html",
+  "zcomms/index.html",
   layout(
     {
-      title: "CoreVideo Comms",
-      seoTitle: "CoreVideo Comms - Zoom Talkback & Intercom Station",
+      title: "ZComms",
+      seoTitle: "ZComms - Zoom Talkback & Intercom Station for Live Production",
       description:
         "Standalone Windows talkback and IFB station for Zoom: named talk keys, 16 private channels, extern feeds from a multichannel interface, breakout-aware.",
       socialImage: screenshotSocialImage(ZCOMMS_PANEL_IMAGE),
     },
-    commsPageContent(),
+    zcommsPageContent(),
     {
       home: true,
-      canonical: canonicalUrl("comms/index.html"),
-      jsonLd: commsJsonLd(),
+      canonical: canonicalUrl("zcomms/index.html"),
+      jsonLd: zcommsJsonLd(),
       footerText:
-        "CoreVideo Comms is an independent product and is not affiliated with Zoom Video Communications, Inc.",
+        "ZComms is an independent product and is not affiliated with Zoom Video Communications, Inc.",
     },
   ),
 );
 
-// CoreVideo Comms talkback signal path. Drawn in the site's own tokens (unlike the two
+// ZComms talkback signal path. Drawn in the site's own tokens (unlike the two
 // older Pro diagrams, which predate the console design language).
 writeText(
-  "comms/images/comms-signal-path.svg",
+  "zcomms/images/zcomms-signal-path.svg",
   `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="zcsp-t zcsp-d">
-  <title id="zcsp-t">CoreVideo Comms talkback signal path</title>
+  <title id="zcsp-t">ZComms talkback signal path</title>
   <desc id="zcsp-d">The operator microphone runs through input gain, a limiter, a ramped push-to-talk envelope, echo cancellation, and a sidetone tap, then is sent to one Zoom talkback channel that reaches only that channel's members. An extern feed - one channel or a stereo pair of a multichannel interface, downmixed to mono - can be latched into a channel alongside it. The meeting microphone is held open, because Zoom requires an open mic to deliver talkback, but is fed nothing, so the meeting floor hears nothing.</desc>
   <defs>
     <style>
@@ -1835,9 +1835,6 @@ writeText(
 );
 
 writeText("_redirects", `/terms-of-use /terms/ 301
-/zcomms /comms/ 301
-/zcomms/ /comms/ 301
-/zcomms/images/zcomms-signal-path.svg /comms/images/comms-signal-path.svg 301
 /Terms-of-Use /terms/ 301
 /privacy-policy /privacy/ 301
 /Privacy-Policy /privacy/ 301

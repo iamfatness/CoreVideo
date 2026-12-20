@@ -2,7 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://corevideo.io/</loc></url>
   <url><loc>https://corevideo.io/account/</loc></url>
-  <url><loc>https://corevideo.io/comms/</loc></url>
   <url><loc>https://corevideo.io/core-plugin/</loc></url>
   <url><loc>https://corevideo.io/documentation/</loc></url>
   <url><loc>https://corevideo.io/download/</loc></url>
@@ -18,4 +17,5 @@
   <url><loc>https://corevideo.io/tally/</loc></url>
   <url><loc>https://corevideo.io/terms/</loc></url>
   <url><loc>https://corevideo.io/volt/</loc></url>
+  <url><loc>https://corevideo.io/zcomms/</loc></url>
 </urlset>

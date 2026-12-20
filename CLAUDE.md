@@ -1663,7 +1663,7 @@ The homepage, `/pro/`, `/remote/`, `/tally/` and `/account/` download buttons pi
 (`check-site-downloads.mjs` fails the deploy if the pinned installer is missing). `/pro/` and `/pro/documentation/`
 describe only what the CoreVideoPro README marks proven or shipped. The Pro
 hero shows the real Studio on macOS with eight AI-generated guest feeds
-rendered through the local test engine. The CoreVideo Comms hero shows the released `v0.1.14`
+rendered through the local test engine. The ZComms hero shows the released `v0.1.14`
 panel rendered with sample participant and channel state.
 
 Every `<pre>` and `<table>` gets `tabindex="0"` at the single write point
@@ -1673,7 +1673,7 @@ themselves on phones and a scrolling region must be keyboard-reachable.
 ## The CoreVideo system homepage (2026-12-19)
 
 The site presents CoreVideo as one system (owner ruling 2026-12-19): CoreVideo is
-the umbrella, Pro is the hub, and Remote, Edge, Tally, Comms, Volt, CoreVideo for
+the umbrella, Pro is the hub, and Remote, Edge, Tally, ZComms, Volt, CoreVideo for
 OBS and the CoreVideo account are named members. Product truth for all copy
 (audience, positioning, each tool's status, what must not be claimed) is in
 `PRODUCT.md`; the design direction is in `.impeccable/surfaces/` and the visual
@@ -1683,9 +1683,8 @@ system in `docs/SITE_DESIGN.md`.
   a crew seat, links to that tool's page and carries its true status chip. When a
   tool's status changes (Remote ships, the account launches, Edge leaves beta),
   update its `SEAT_TILES` entry, its `products` entry and its page together.
-- **ZComms is now CoreVideo Comms** at `/comms/`. `_redirects` sends `/zcomms`,
-  `/zcomms/` and the old signal-path SVG to the new paths. The Windows app and its
-  repository still use the ZComms name; the page says so once.
+- **ZComms keeps its name** (owner 2026-12-19: "I like zcomms"). It is a member
+  of the CoreVideo system under its own name, at `/zcomms/`.
 - **`/remote/`, `/tally/`, `/account/`** describe Remote (Coming), Tally (ships in
   Pro 1.4+) and the account (Coming). The Remote hero is a screenshot of the TD
   page from the `cvp-remote-design` prototype with synthetic demo content.

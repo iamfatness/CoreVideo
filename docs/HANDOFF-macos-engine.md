@@ -1,5 +1,7 @@
 # macOS port — handoff to a Mac session
 
+> Historical OBS plugin planning. Check the [plugin release](https://github.com/iamfatness/CoreVideo/releases/latest) and [open issues](https://github.com/iamfatness/CoreVideo/issues) for current scope. Standalone Pro has its own backlog.
+
 Phase 1 (real plugin builds in CI) and a Phase-2 engine **scaffold** are done on the
 `mac-port` branch (DRAFT PR #148). CI is green on Windows, Linux, Companion, and macos-14
 (arm64): the real plugin bundle + OAuth helper build and ctest passes 17/17; the engine

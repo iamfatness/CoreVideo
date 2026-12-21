@@ -1,5 +1,7 @@
 # CoreVideo Roadmap
 
+> Historical OBS plugin planning. Check the [plugin release](https://github.com/iamfatness/CoreVideo/releases/latest) and [open issues](https://github.com/iamfatness/CoreVideo/issues) for current scope. Standalone Pro has its own backlog.
+
 > Where we're heading. This roadmap is a living document — items shift as
 > we learn from production use. Horizons are directional, not commitments.
 > Everything here is subject to change.

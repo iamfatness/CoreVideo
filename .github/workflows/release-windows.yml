@@ -345,7 +345,7 @@ jobs:
 
       - name: Stage packages on draft release
         if: env.COREVIDEO_HAS_ZOOM_RUNTIME == 'true' && steps.existing_release.outputs.can_stage == 'true'
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         with:
           tag_name: ${{ steps.release.outputs.tag }}
           name: ${{ steps.release.outputs.name }}

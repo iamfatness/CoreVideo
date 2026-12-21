@@ -61,15 +61,15 @@
 </ul>
 <p>The console and the core talk over typed JSON-line commands and snapshots on the child process&apos;s standard input and output. Video crosses process boundaries as keyed-mutex DXGI shared textures, never as copies through a pipe.</p>
 <h2>Sources</h2>
-<p>Zoom participants arrive as separate raw 1080p video and audio sources. Webcams and capture cards are read by Media Foundation inside the core, screens and windows through Windows Graphics Capture, and local clips and stills play from a media bin with cue, live and pause owned by the core. Each source keeps its own clock and texture, and scenes select from them.</p>
+<p>Zoom supplies individual audio and video feeds. Check the actual received resolution for each participant. It can change during a meeting. Webcams and capture cards are read by Media Foundation inside the core, screens and windows through Windows Graphics Capture, and local clips and stills play from a media bin with cue, live and pause owned by the core. Each source keeps its own clock and texture, and scenes select from them.</p>
 <h2>Program</h2>
-<p>A scene is a layout of slots. The operator builds the next shot in Preview and Takes it to Program. The compositor renders Program, Preview and the multiviewer on the GPU at 1080p60, with per-source framing, borders, colour grading, CoreVideo Tiles, lower thirds and graphics. A short Program buffer (two or three frames) gives every output a steady 60 fps cadence.</p>
+<p>A scene is a layout of slots. The operator builds the next shot in Preview and Takes it to Program. The compositor renders Program, Preview and the multiviewer on the GPU at 1080p60, with per-source framing, borders, colour grading, CoreVideo Tiles, lower thirds and graphics. A short Program buffer (two or three frames) helps absorb short render delays at 60 fps.</p>
 <h2>Outputs</h2>
-<p>The same Program feeds every output at once: an MP4 Program recording and per-guest ISO recordings on hardware encoders with isolated write queues, an SRT stream with GPU-direct HEVC or H.264 encoding or an RTMP stream, NDI with an optional graphics key, and the &ldquo;CoreVideo Pro Camera&rdquo; registered with the Windows Frame Server for Zoom, Teams or OBS. If the media core restarts, recording resumes and the stream reconnects on their own.</p>
+<p>Depending on available encoder capacity, Pro supports an MP4 Program recording and per-guest ISO recordings on hardware encoders with isolated write queues, an SRT stream with GPU-direct HEVC or H.264 encoding or an RTMP stream, NDI with an optional graphics key, and the &ldquo;CoreVideo Pro Camera&rdquo; registered with the Windows Frame Server for Zoom, Teams or OBS. If the media core restarts, recording resumes and the stream reconnects on their own.</p>
 <h2>Comms</h2>
-<p>Talkback rides the Zoom Meeting SDK&apos;s private talkback channels, so the operator speaks to chosen people in the meeting without the room hearing. Private comms keeps the operator&apos;s own meeting audio silent.</p>
-<h2>How a release is qualified</h2>
-<p>Before a release, the installed build runs a 30-minute outputs soak in which every output is judged frame by frame by a picture identity stamped into Program, alongside a clean-machine install test. The 1.5.0 results are in the <a href="https://github.com/iamfatness/CoreVideoPro/releases/tag/v1.5.0">release notes</a>.</p>
+<p>Talkback rides the Zoom Meeting SDK&apos;s private talkback channels, so the operator speaks to chosen people in the meeting without the room hearing. Before using private cues, confirm with a listener on each output that only the intended participants can hear them.</p>
+<h2>What was tested</h2>
+<p>Windows 1.5.0 passed packaging and runtime checks. The hosted clean-machine installer check and outputs soak were skipped for that build. For evidence specific to your version, read the <a href="https://github.com/iamfatness/CoreVideoPro/releases/tag/v1.5.0">release notes</a>.</p>
   </main>
   <footer class="site-footer">
   <div class="site-footer-inner">

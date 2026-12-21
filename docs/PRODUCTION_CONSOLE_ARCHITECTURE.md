@@ -1,5 +1,7 @@
 # CoreVideo Plugin Production Architecture
 
+> Historical OBS plugin planning. Check the [plugin release](https://github.com/iamfatness/CoreVideo/releases/latest) and [open issues](https://github.com/iamfatness/CoreVideo/issues) for current scope. Standalone Pro has its own backlog.
+
 This note documents the production-facing functionality currently exposed by
 the OBS plugin. It intentionally focuses on the plugin, `ZoomObsEngine`, IPC,
 source assignment, ISO recording, and TCP/OSC automation.

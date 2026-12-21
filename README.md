@@ -5,7 +5,7 @@
 [![Latest release](https://img.shields.io/github/v/release/iamfatness/CoreVideo?label=release)](https://github.com/iamfatness/CoreVideo/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20Apple%20Silicon-blue)](https://corevideo.io/download/)
-[![OBS Studio](https://img.shields.io/badge/OBS%20Studio-30%2B-302E31)](https://obsproject.com/)
+[![OBS Studio](https://img.shields.io/badge/OBS%20Studio-32.2.x-302E31)](https://obsproject.com/)
 
 ![OBS Studio multiview showing preview and program alongside four scenes built from individual Zoom participant sources](site-assets/obs-multiview.webp)
 

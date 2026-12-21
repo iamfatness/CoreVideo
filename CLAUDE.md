@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+> Edit the site generator in scripts/build-site.mjs and rebuild public/. Check downloads against tagged releases. Web console availability and desktop sign-in are separate milestones.
+
 Project notes for Claude Code sessions working in this repository: CoreVideo,
 the OBS Studio plugin that pulls Zoom meeting video and audio into OBS as
 native sources. Current release: **v0.1.55** (2026-11-25). Update this file in

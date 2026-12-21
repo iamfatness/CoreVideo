@@ -1,5 +1,7 @@
 # CoreVideo Product Roadmap
 
+> Historical OBS plugin planning. Check the [plugin release](https://github.com/iamfatness/CoreVideo/releases/latest) and [open issues](https://github.com/iamfatness/CoreVideo/issues) for current scope. Standalone Pro has its own backlog.
+
 Last updated: 2026-06-06
 
 This roadmap turns the current CoreVideo backlog into an execution plan. It is

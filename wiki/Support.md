@@ -1,8 +1,39 @@
 # Support
 
-Use [Downloads](https://corevideo.io/download/) for the current Windows x64
+| Product | Help | Report a problem |
+|---|---|---|
+| CoreVideo Pro | [Get started](/pro/guide/) | [CoreVideoPro issues](https://github.com/iamfatness/CoreVideoPro/issues) |
+| CoreVideo Tally | [Tally key](#tally-key) | [CoreVideoPro issues](https://github.com/iamfatness/CoreVideoPro/issues) |
+| CoreVideo Remote | [How it connects](/remote/#how-it-connects) | [CoreVideoPro issues](https://github.com/iamfatness/CoreVideoPro/issues) |
+| CoreVideo account | [manage.corevideo.io](https://manage.corevideo.io/) | [CoreVideoPro issues](https://github.com/iamfatness/CoreVideoPro/issues) |
+| CoreVideo Connect | [connect.corevideo.io](https://connect.corevideo.io/) | [CoreVideo-Connect issues](https://github.com/iamfatness/CoreVideo-Connect/issues) |
+| CoreVideo Edge | [Set up the beta](/edge/) | [CoreVideoEdge issues](https://github.com/iamfatness/CoreVideoEdge/issues) |
+| ZComms | [How talkback works](/zcomms/) | [ZComms issues](https://github.com/iamfatness/ZComms/issues) |
+| CoreVideo OBS plugin | [Documentation](/documentation/) | [CoreVideo issues](https://github.com/iamfatness/CoreVideo/issues) |
+
+Never post passwords, tokens, tally keys, show secrets or meeting passcodes in an issue.
+
+## CoreVideo Pro {#pro}
+
+- **Support bundle:** Settings → Health and support → **Export support bundle**. It redacts tokens, keys and passcodes. It keeps meeting and participant names, so review it before you share it.
+- **Bug report:** the Pro version, Windows version, CPU and GPU, the steps, expected and actual result, and the support bundle.
+- **Guide:** [Get started with CoreVideo Pro](/pro/guide/).
+
+## Tally key {#tally-key}
+
+Open an issue at [github.com/iamfatness/CoreVideoPro/issues/new](https://github.com/iamfatness/CoreVideoPro/issues/new) titled **Tally key request** with your show name. Enter the key in CoreVideo Pro's **Settings → Tally**.
+
+## CoreVideo Remote, Connect and account {#account}
+
+- **Remote:** Pro's **Settings → Remote** status line names the problem (gateway unreachable, secret rejected, show not found). Include it in the report.
+- **Account:** sign-in problems at manage.corevideo.io: include the sign-in method (Google or Microsoft) and the time.
+- **Connect:** include the show name and the browser.
+
+## CoreVideo OBS plugin {#obs-plugin}
+
+Use [Downloads](https://corevideo.io/download/#obs-plugin) for the current Windows x64
 or signed and notarized Apple Silicon installer. Include your operating system,
-OBS version, and CoreVideo version with a bug report.
+OBS version, and plugin version with a bug report.
 
 ## Documentation
 

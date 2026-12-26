@@ -45,8 +45,7 @@ current core plugin controls: the Zoom Control dock, regular OBS scenes/sources,
 the Active Speaker Director controls, the dockable profile-oriented Zoom Output
 Manager, and the CoreVideo Participant source properties. Exact styling can vary
 by OBS theme and platform, but the controls and labels should match the current
-plugin. This guide intentionally describes the OBS plugin path; optional
-Sidecar control-surface features are tracked separately in the roadmap.
+plugin.
 
 The plugin docks each have a matching **Tools** menu entry that
 focuses them: **Zoom Control**, **Zoom Output Manager**, **Zoom Diagnostics**,

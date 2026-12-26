@@ -23,7 +23,7 @@ Enhanced Media / HBM is not a hard prerequisite for raw data access. It can mate
 By using CoreVideo you confirm that:
 
 - You are responsible for confirming the Zoom account, meeting, and app entitlements needed for your intended production quality and stream count.
-- You will not use the Plugin to capture Zoom meeting content in violation of the [Zoom Marketplace Developer Agreement](https://marketplace.zoom.us/docs/api-reference/developer-agreement) or applicable Zoom terms of service.
+- You will not use the Plugin to capture Zoom meeting content in violation of the [Zoom Marketplace Developer Agreement](https://www.zoom.com/en/trust/marketplace-developer-agreement/) or applicable Zoom terms of service.
 - You understand that account bandwidth, app approval, developer flags, and Zoom plan limits can affect the number and quality of raw streams CoreVideo can receive.
 
 ---
@@ -33,7 +33,7 @@ By using CoreVideo you confirm that:
 Your use of the Zoom Meeting SDK through CoreVideo is additionally governed by:
 
 - [Zoom Terms of Service](https://explore.zoom.us/en/terms/)
-- [Zoom Marketplace Developer Agreement](https://marketplace.zoom.us/docs/api-reference/developer-agreement)
+- [Zoom Marketplace Developer Agreement](https://www.zoom.com/en/trust/marketplace-developer-agreement/)
 - [Zoom Privacy Policy](https://explore.zoom.us/en/privacy/)
 
 CoreVideo is an independent project and is **not affiliated with, endorsed by, or supported by Zoom Video Communications, Inc.**

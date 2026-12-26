@@ -9,7 +9,6 @@ on:
       - "site-assets/**"
       - "scripts/build-site.mjs"
       - "scripts/check-site-seo.mjs"
-      - "public/**"
       - "site-worker.js"
       - "review-feedback.js"
       - "scripts/configure-review-storage.mjs"

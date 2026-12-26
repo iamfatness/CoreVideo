@@ -64,6 +64,6 @@ Radius 9px default (6px small, 15px large). No drop shadows: elevation is tonal
 
 ## Changing the design
 
-Edit `site-assets/site-shell.css` or `site-assets/site.css`, run `node scripts/build-site.mjs`, and commit both
-the source and regenerated `public/`. To refresh fonts, re-subset from the app's
+Edit `site-assets/site-shell.css` or `site-assets/site.css`, run `node scripts/build-site.mjs` to check
+it locally, and commit the source (`public/` is generated and git-ignored). To refresh fonts, re-subset from the app's
 `Assets/Fonts/*.ttf` with `python -m fontTools.subset ... --flavor=woff2`.

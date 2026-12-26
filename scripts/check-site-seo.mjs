@@ -160,15 +160,18 @@ function jpegSize(buffer) {
   return null;
 }
 
-const shareImage = path.join(outDir, "assets", "corevideo-share.jpg");
-if (!fs.existsSync(shareImage)) {
-  fail("assets/corevideo-share.jpg (the og:image) was not copied into public/");
-} else {
+// Both social cards: the system card (default) and the OBS plugin card.
+for (const name of ["corevideo-system-share.jpg", "corevideo-share.jpg"]) {
+  const shareImage = path.join(outDir, "assets", name);
+  if (!fs.existsSync(shareImage)) {
+    fail(`assets/${name} (an og:image) was not copied into public/`);
+    continue;
+  }
   const size = jpegSize(fs.readFileSync(shareImage));
   if (!size) {
-    fail("could not read the dimensions of assets/corevideo-share.jpg");
+    fail(`could not read the dimensions of assets/${name}`);
   } else if (size.width !== 1200 || size.height !== 630) {
-    fail(`og:image is ${size.width}x${size.height}, but the tags declare 1200x630`);
+    fail(`${name} is ${size.width}x${size.height}, but the tags declare 1200x630`);
   }
 }
 

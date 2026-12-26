@@ -56,3 +56,6 @@ companion/companion-module-corevideo-obs/pkg/
 companion/companion-module-corevideo-obs/*.tgz
 wrangler.review.generated.jsonc
 .playwright-cli/
+
+# Generated site: scripts/build-site.mjs builds it; the deploy workflow rebuilds it on every deploy.
+public/

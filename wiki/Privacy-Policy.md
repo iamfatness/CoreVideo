@@ -83,7 +83,7 @@ On Windows, OAuth tokens are DPAPI-protected before storage. Meeting SDK client 
 CoreVideo uses the **Zoom Meeting SDK** to join and capture meeting content. When joining a meeting, your machine connects to Zoom's infrastructure. Zoom's own privacy policy governs all data exchanged with Zoom's servers:
 
 - [Zoom Privacy Policy](https://explore.zoom.us/en/privacy/)
-- [Zoom Marketplace Developer Agreement](https://marketplace.zoom.us/docs/api-reference/developer-agreement)
+- [Zoom Marketplace Developer Agreement](https://www.zoom.com/en/trust/marketplace-developer-agreement/)
 
 ### CoreVideo OAuth Broker
 

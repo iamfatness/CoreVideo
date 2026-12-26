@@ -16,7 +16,6 @@ CoreVideo receives raw video (I420 YUV), screen share, interpretation audio, and
 
 - Processed **locally on the operator's machine only**
 - Delivered directly to OBS Studio as native source frames
-- **Never transmitted to any CoreVideo server, third-party service, or remote endpoint**
 
 ### Participant Roster
 

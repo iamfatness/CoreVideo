@@ -16,9 +16,21 @@ permissions:
 
 jobs:
   analyze:
-    name: CodeQL C/C++
+    name: CodeQL ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: c-cpp
+            name: C/C++
+          # Site Worker, site scripts and the Companion module.
+          - language: javascript-typescript
+            name: JavaScript/TypeScript
+          # Workflow files (token permissions, injection).
+          - language: actions
+            name: Actions
 
     steps:
       - uses: actions/checkout@v7
@@ -26,7 +38,7 @@ jobs:
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.6
         with:
-          languages: c-cpp
+          languages: ${{ matrix.language }}
           build-mode: none
           # security-extended: security queries only. The quality suite
           # (naming, comment density, float equality) is lint, not a
@@ -36,4 +48,6 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4.39.6
         with:
-          category: "/language:c-cpp"
+          # Same categories the old default setup used, so its open alerts
+          # are matched and closed by these scans.
+          category: "/language:${{ matrix.language }}"

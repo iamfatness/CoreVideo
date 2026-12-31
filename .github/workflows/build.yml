@@ -550,6 +550,9 @@ jobs:
   build-linux:
     name: Linux Tests (GCC)
     runs-on: ubuntu-latest
+    # Checkout and artifact upload only; no write access needed.
+    permissions:
+      contents: read
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
@@ -593,6 +596,9 @@ jobs:
   companion-tests:
     name: Companion Module Tests
     runs-on: ubuntu-latest
+    # Checkout and artifact upload only; no write access needed.
+    permissions:
+      contents: read
     timeout-minutes: 10
     defaults:
       run:

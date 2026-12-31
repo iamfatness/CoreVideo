@@ -213,11 +213,18 @@ async function exchangeZoomToken(config, body) {
   });
   const text = await response.text();
   if (!response.ok) {
+    // Log only Zoom's status and error code/reason. Client IDs, redirect
+    // URIs and the raw response body stay out of the logs.
+    let zoomError = {};
+    try {
+      zoomError = JSON.parse(text);
+    } catch {
+      // Non-JSON error body: status alone is logged.
+    }
     console.warn("Zoom OAuth token exchange failed", {
       status: response.status,
-      client_id_tail: config.clientId.slice(-4),
-      redirect_uri: body.redirect_uri,
-      body: text.slice(0, 512),
+      error: typeof zoomError.error === "string" ? zoomError.error.slice(0, 64) : undefined,
+      reason: typeof zoomError.reason === "string" ? zoomError.reason.slice(0, 200) : undefined,
     });
     return { ok: false, status: response.status, text };
   }

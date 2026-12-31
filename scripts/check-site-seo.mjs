@@ -11,6 +11,16 @@ const root = process.cwd();
 const outDir = path.join(root, "public");
 const PRIMARY_ORIGIN = "https://corevideo.io";
 
+// Compare parsed origins, not string prefixes: "https://corevideo.io.evil.com"
+// starts with PRIMARY_ORIGIN but is a different host.
+function isPrimaryOriginUrl(value) {
+  try {
+    return new URL(value).origin === PRIMARY_ORIGIN;
+  } catch {
+    return false;
+  }
+}
+
 const failures = [];
 function fail(message) {
   failures.push(message);
@@ -75,7 +85,7 @@ for (const file of htmlFiles) {
   if (!canonical) {
     fail(`${rel}: missing rel=canonical`);
   } else {
-    if (!canonical.startsWith(PRIMARY_ORIGIN)) {
+    if (!isPrimaryOriginUrl(canonical)) {
       fail(`${rel}: canonical "${canonical}" does not point at ${PRIMARY_ORIGIN}`);
     }
     if (!titlesByCanonical.has(canonical)) titlesByCanonical.set(canonical, new Set());

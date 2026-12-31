@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> Edit the site generator in scripts/build-site.mjs and rebuild public/. Check downloads against tagged releases. Web console availability and desktop sign-in are separate milestones.
+> Edit the site generator in scripts/build-site.mjs; public/ is generated and not committed. Check downloads against tagged releases. Web console availability and desktop sign-in are separate milestones.
 
 Project notes for Claude Code sessions working in this repository: CoreVideo,
 the OBS Studio plugin that pulls Zoom meeting video and audio into OBS as
@@ -1652,21 +1652,30 @@ instead; both paths create a normal release for the tag. **Never publish the
 (`corevideo.io`, a Cloudflare Worker) takes its version from this repo's
 `CHANGELOG.md` heading: add the release entry, then the `Deploy Site` workflow
 (auto on docs/site paths, `workflow_dispatch` otherwise) rebuilds `public/`
-from `scripts/build-site.mjs` — never hand-edit `public/`.
+from `scripts/build-site.mjs`. `public/` is git-ignored (not committed since the
+v1.6.0 site refresh): build it locally with `node scripts/build-site.mjs`.
 
-## CoreVideo Pro 1.0 on the site (2026-11-12)
+## CoreVideo Pro on the site
 
-Pro ships from `iamfatness/CoreVideoPro`; `PRO_VERSION`, `PRO_LATEST` and the
-`PRO_*` URLs in `scripts/build-site.mjs` are its only coupling. The announcement
-(`/news/corevideo-pro-1-0/`) pins the 1.0.0 installer (`PRO_VERSION`) on purpose.
-The homepage, `/pro/`, `/remote/`, `/tally/` and `/account/` download buttons pin
-`PRO_LATEST` (`PRO_LATEST_SETUP`), and `/pro/` lists what is in that release:
-**bump `PRO_LATEST` and the `/pro/` feature list together on every Pro release**
-(`check-site-downloads.mjs` fails the deploy if the pinned installer is missing). `/pro/` and `/pro/documentation/`
-describe only what the CoreVideoPro README marks proven or shipped. The Pro
-hero shows the real Studio on macOS with eight AI-generated guest feeds
-rendered through the local test engine. The ZComms hero shows the released `v0.1.14`
-panel rendered with sample participant and channel state.
+Pro ships from `iamfatness/CoreVideoPro`. **`PRO_RELEASE`** in
+`scripts/build-site.mjs` is the one constant for the Pro release the site
+describes: every Pro download button (`PRO_RELEASE_SETUP`), version label and
+release-notes link (`PRO_RELEASE_NOTES`) derives from it. **Set `PRO_RELEASE` and
+the `/pro/` feature list together on every Pro release**; `check-site-downloads.mjs`
+fails the deploy if the pinned installer is missing, so a site that names an
+unpublished release cannot go live. The 1.0 announcement (`/news/corevideo-pro-1-0/`)
+pins the 1.0.0 installer (`PRO_1_0_*`) on purpose. `/pro/`, `/pro/guide/` (getting
+started) and `/pro/documentation/` (architecture) describe only what the
+CoreVideoPro README, CHANGELOG and release goals mark shipped. The Pro page has no
+screenshot: no current Windows Studio capture exists (the macOS one was removed),
+so its hero carries a values sheet instead. Add a real Windows 1.6+ Studio capture
+when one exists. The ZComms hero shows the released `v0.1.14` panel rendered with
+sample participant and channel state.
+
+Social cards: `corevideo-system-share.jpg` (brand mark + headline, 1200x630) is
+the default `og:image`; `corevideo-share.jpg` (the OBS plugin card) is used only by
+`/obs/` and the plugin docs (`PLUGIN_SOCIAL_IMAGE`). `check-site-seo.mjs` checks
+both are 1200x630.
 
 Every `<pre>` and `<table>` gets `tabindex="0"` at the single write point
 (`focusableScrollRegions()` in `writeText`), because they scroll inside
@@ -1675,8 +1684,9 @@ themselves on phones and a scrolling region must be keyboard-reachable.
 ## The CoreVideo system homepage (2026-12-19)
 
 The site presents CoreVideo as one system (owner ruling 2026-12-19): CoreVideo is
-the umbrella, Pro is the hub, and Remote, Edge, Tally, ZComms, Volt, CoreVideo for
-OBS and the CoreVideo account are named members. Product truth for all copy
+the umbrella, Pro is the hub, and Remote, Edge, Tally, Connect, ZComms, Volt, the
+CoreVideo OBS plugin and the CoreVideo account are named members. One name for the
+plugin: "CoreVideo OBS plugin". Product truth for all copy
 (audience, positioning, each tool's status, what must not be claimed) is in
 `PRODUCT.md`; the design direction is in `.impeccable/surfaces/` and the visual
 system in `docs/SITE_DESIGN.md`.
@@ -1687,9 +1697,16 @@ system in `docs/SITE_DESIGN.md`.
   update its `SEAT_TILES` entry, its `products` entry and its page together.
 - **ZComms keeps its name** (owner 2026-12-19: "I like zcomms"). It is a member
   of the CoreVideo system under its own name, at `/zcomms/`.
-- **`/remote/`, `/tally/`, `/account/`** describe Remote (Coming), Tally (ships in
-  Pro 1.4+) and the account (Coming). The Remote hero is a screenshot of the TD
-  page from the `cvp-remote-design` prototype with synthetic demo content.
+- **`/remote/`, `/tally/`, `/account/`, `/connect/`** describe Remote (Beta from
+  Pro 1.6.0), Tally (ships in Pro 1.4+), the account (web console live; Pro signs in
+  from Settings > Account, no sign-in needed to launch) and Connect (Beta: browser
+  panel at connect.corevideo.io, crew invites and the crew matrix in Manage; no
+  native apps, channel counts or latency until published). ZComms and Edge are Beta.
+  The Remote hero is a screenshot of the TD page from the `cvp-remote-design`
+  prototype with synthetic demo content.
+- **`/download/`** lists every product, Pro first; browser services are listed by
+  hostname. **`/support/`** (`wiki/Support.md`) opens with a per-product table;
+  `## Heading {#id}` in markdown sets a heading id (`#pro`, `#tally-key`, `#account`).
 
 ## Site analytics (2026-10-26)
 

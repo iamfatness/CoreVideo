@@ -188,9 +188,3 @@ when you see:
 The bundle includes redacted settings, recent OBS log excerpts, engine status,
 output health, active speaker status, screen-share status, and ISO recorder
 status.
-
-## Known Scope
-
-The OBS plugin is the production surface today. Sidecar is tracked separately
-and should not be presented as the production scene/look designer until the
-Sidecar roadmap issues are complete.

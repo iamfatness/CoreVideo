@@ -22,9 +22,17 @@ const ANALYTICS_BEACON =
 // requires the initializer to be served as a separate script.
 const GOOGLE_TAG_MANAGER = `  <script src="/assets/google-tag-manager.js"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSHZHBGZ"></script>`;
-const OG_IMAGE = `${PRIMARY_ORIGIN}/assets/corevideo-share.jpg`;
-const OG_IMAGE_ALT =
-  "CoreVideo - Zoom participant video and audio as native OBS Studio sources";
+// Social cards. The system card (brand mark + headline, 1200x630) is the
+// default for every page; the OBS plugin card is used only by the plugin's own
+// pages (/obs/ and the plugin docs).
+const OG_IMAGE = `${PRIMARY_ORIGIN}/assets/corevideo-system-share.jpg`;
+const OG_IMAGE_ALT = "CoreVideo: a control-room system for Zoom shows";
+const PLUGIN_SOCIAL_IMAGE = {
+  image: `${PRIMARY_ORIGIN}/assets/corevideo-share.jpg`,
+  imageAlt: "CoreVideo OBS plugin: Zoom participant video and audio as OBS sources",
+  imageWidth: 1200,
+  imageHeight: 630,
+};
 
 // Every canonical URL is, by definition, a page we want indexed: aliases and
 // redirect targets never call canonicalUrl(), so this set is exactly the
@@ -79,30 +87,29 @@ const ZCOMMS_VERSION =
 const ZCOMMS_REPO = "https://github.com/iamfatness/ZComms";
 const ZCOMMS_RELEASES_LATEST = `${ZCOMMS_REPO}/releases/latest`;
 
-// CoreVideo Pro also ships from its own repository. 1.0.0 (2026-11-12) is the
-// first stable release. The announcement pins the 1.0.0 installer on purpose:
-// it is the release being announced, and that asset never moves. Every other
-// Pro download button points at releases/latest so a later 1.0.x is what
-// people get.
-const PRO_VERSION = "1.0.0";
+// CoreVideo Pro ships from its own repository.
 const PRO_REPO = "https://github.com/iamfatness/CoreVideoPro";
-const PRO_RELEASES_LATEST = `${PRO_REPO}/releases/latest`;
-const PRO_RELEASE_TAG = `${PRO_REPO}/releases/tag/v${PRO_VERSION}`;
-const PRO_SETUP = `${PRO_REPO}/releases/download/v${PRO_VERSION}/CoreVideoPro-Setup-v${PRO_VERSION}.exe`;
-const PRO_ANNOUNCEMENT = "/news/corevideo-pro-1-0/";
-// Latest Pro release for the homepage download (PRO_VERSION above stays the
-// 1.0 announcement's version).
-const PRO_LATEST = "1.5.0";
-const PRO_LATEST_TAG = `${PRO_REPO}/releases/tag/v${PRO_LATEST}`;
-const PRO_LATEST_SETUP = `${PRO_REPO}/releases/download/v${PRO_LATEST}/CoreVideoPro-Setup-v${PRO_LATEST}.exe`;
 
-// Pro 1.0 on macOS with eight generated guest feeds in a sample show.
-const PRO_STUDIO_IMAGE = {
-  file: "pro-studio-1-0.webp",
-  width: 1920,
-  height: 1254,
-  alt: "CoreVideo Pro Studio with a host in Preview, a six-person panel in Program, and eight source tiles below",
-};
+// THE CoreVideo Pro release this site describes. Set it ONCE, at release:
+// every Pro download button, version label and release-notes link derives from
+// it. scripts/check-site-downloads.mjs fails the deploy if the installer asset
+// for this tag does not exist yet, so a site that names an unpublished release
+// cannot go live.
+const PRO_RELEASE = "1.6.0";
+const PRO_RELEASE_NOTES = `${PRO_REPO}/releases/tag/v${PRO_RELEASE}`;
+const PRO_RELEASE_SETUP = `${PRO_REPO}/releases/download/v${PRO_RELEASE}/CoreVideoPro-Setup-v${PRO_RELEASE}.exe`;
+const PRO_GUIDE = "/pro/guide/";
+
+// The 1.0 announcement (2026-11-12) pins the 1.0.0 installer on purpose: it is
+// the release being announced, and that asset never moves.
+const PRO_1_0_VERSION = "1.0.0";
+const PRO_1_0_NOTES = `${PRO_REPO}/releases/tag/v${PRO_1_0_VERSION}`;
+const PRO_1_0_SETUP = `${PRO_REPO}/releases/download/v${PRO_1_0_VERSION}/CoreVideoPro-Setup-v${PRO_1_0_VERSION}.exe`;
+const PRO_ANNOUNCEMENT = "/news/corevideo-pro-1-0/";
+
+// No current Windows Studio screenshot exists (the CoreVideoPro repo's only
+// Windows Studio captures are an August mock-up and a November RC with an empty
+// multiview), so the Pro page carries no screenshot rather than the macOS one.
 
 // ZComms: the v0.1.14 panel rendered with a sample roster and channel state.
 const ZCOMMS_PANEL_IMAGE = {
@@ -132,11 +139,12 @@ const MULTIVIEW_MARK =
 
 const pages = [
   {
-    source: "Home.md",
+    // The homepage is built by homeContent(); it has no markdown source.
+    source: null,
     title: "CoreVideo",
     seoTitle: "CoreVideo - Every Seat in the Control Room",
     description:
-      "CoreVideo is a control-room system for Zoom shows. Pro mixes the show; Remote, Edge, Tally, ZComms and Volt give every crew seat its own tool.",
+      "CoreVideo is a control-room system for Zoom shows. Pro runs the show; Remote, Edge, Tally, Connect, ZComms, Volt and the OBS plugin cover every crew seat.",
     output: "index.html",
   },
   {
@@ -159,7 +167,7 @@ const pages = [
     source: "Support.md",
     title: "Support",
     description:
-      "Get help with CoreVideo: troubleshooting steps, log collection, known issues, and how to report a bug against the OBS Studio plugin.",
+      "Get help with CoreVideo Pro, Tally, Remote, Edge, Connect, ZComms and the OBS plugin: support bundles, tally keys, logs and where to report a bug.",
     output: "support/index.html",
     aliases: ["Support/index.html"],
   },
@@ -168,18 +176,20 @@ const pages = [
 const markdownPages = [
   {
     source: path.join(docsDir, "CORE_PLUGIN_FUNCTIONALITY.md"),
-    title: "CoreVideo (OBS Plugin)",
+    title: "CoreVideo OBS plugin",
     seoTitle: "CoreVideo OBS Plugin Guide - Zoom ISO Recording & Routing",
     description:
       "How to route Zoom participants to OBS sources: per-participant video and audio, active-speaker follow, spotlight slots, screen share, and ISO recording.",
     output: "core-plugin/index.html",
+    socialImage: PLUGIN_SOCIAL_IMAGE,
   },
   {
     source: path.join(docsDir, "OPERATOR_QUICKSTART.md"),
     title: "Operator Quickstart",
-    seoTitle: "CoreVideo Operator Quickstart - Zoom in OBS",
-    description: "Install CoreVideo, sign in to Zoom, start the engine, and assign your first participant source in OBS.",
+    seoTitle: "CoreVideo OBS Plugin Quickstart - Zoom in OBS",
+    description: "Install the CoreVideo OBS plugin, sign in to Zoom, start the engine, and assign your first participant source in OBS.",
     output: "quickstart/index.html",
+    socialImage: PLUGIN_SOCIAL_IMAGE,
   },
 ];
 
@@ -257,48 +267,56 @@ function normalizeText(value) {
 
 // The one-line strip that opens the home page while a release is news. It is a
 // link, not a modal or a cookie-gated banner: one sentence and a destination.
+// Products menu and footer. "status" uses the same labels as the homepage
+// tiles; "platform" is the short form shown on the Pro page's system table.
 const products = [
-  { name: "CoreVideo for OBS", path: "/obs/", platform: "Windows and Apple Silicon", description: "Bring Zoom guests into OBS as individual video and audio sources." },
-  { name: "CoreVideo Pro", path: "/pro/", platform: "Windows", description: "Switch scenes, record, and stream from a standalone production studio." },
-  { name: "CoreVideo Edge", path: "/edge/", platform: "Windows beta", description: "Route and record additional Zoom guests on a second machine." },
-  { name: "CoreVideo Remote", path: "/remote/", platform: "Coming", description: "Run the switcher and the audio mix from a browser, anywhere." },
-  { name: "CoreVideo Tally", path: "/tally/", platform: "With Pro 1.4 and later", description: "Show each panelist on their phone when they are on Program or Preview." },
-  { name: "ZComms", path: "/zcomms/", platform: "Windows", description: "Cue talent privately from a dedicated talkback and IFB station." },
-  { name: "Volt", path: "/volt/", platform: "Source installation", description: "Run the rundown, cue clips, and publish from one show session." },
-  { name: "CoreVideo account", path: "/account/", platform: "Web console", description: "Sign in to manage your organisation and crew." },
+  { name: "CoreVideo Pro", path: "/pro/", status: "available", platform: "Windows" },
+  { name: "CoreVideo Remote", path: "/remote/", status: "beta", platform: "Browser, with Pro" },
+  { name: "CoreVideo Edge", path: "/edge/", status: "beta", platform: "Windows" },
+  { name: "CoreVideo Tally", path: "/tally/", status: "available", platform: "Phone browser, with Pro" },
+  { name: "CoreVideo Connect", path: "/connect/", status: "beta", platform: "Browser" },
+  { name: "ZComms", path: "/zcomms/", status: "beta", platform: "Windows" },
+  { name: "Volt", path: "/volt/", status: "source", platform: "Source install" },
+  { name: "CoreVideo OBS plugin", path: "/obs/", status: "free", platform: "Windows and Apple Silicon" },
+  { name: "CoreVideo account", path: "/account/", status: "available", platform: "manage.corevideo.io" },
 ];
 
 // Homepage = a Pro multiview. Pro is the Program tile; every other CoreVideo
 // tool is a monitor tile labelled with the crew seat it serves and its status.
 // Status labels must stay true: "Coming" = not usable yet, "Beta" = pre-release.
+// Seat labels follow the CoreVideoPro README's system table.
 const SEAT_TILES = [
-  { seat: "Remote TD · A1", name: "CoreVideo Remote", status: "coming", tally: "pvw", path: "/remote/",
+  { seat: "Remote TD · A1", name: "CoreVideo Remote", status: "beta", tally: "pvw", path: "/remote/",
     title: "Cut the show from anywhere.",
-    body: "Touch multiview, joystick reframing, PFL and loudness meters. In a browser, nothing to install." },
-  { seat: "Engineer", name: "CoreVideo Edge", status: "beta", path: "/edge/",
-    title: "Past eight guests, at full quality.",
+    body: "Touch multiview with live video, joystick reframing, PFL and loudness meters. In a browser." },
+  { seat: "Remote guest · field", name: "CoreVideo Edge", status: "beta", path: "/edge/",
+    title: "Past ten guests.",
     body: "A second machine joins the meeting on its own Zoom account and feeds Pro over NDI or SRT." },
   { seat: "Talent", name: "CoreVideo Tally", status: "available", path: "/tally/",
     title: "Talent knows when they&rsquo;re live.",
     body: "Red on Program, yellow in Preview, on any phone. One link for the show, a PIN for each person." },
-  { seat: "Producer", name: "ZComms", status: "available", path: "/zcomms/",
+  { seat: "Crew comms", name: "CoreVideo Connect", status: "beta", path: "/connect/",
+    title: "The whole crew on one intercom.",
+    body: "Channels, IFB and program feeds for every crew member, set in one matrix. In a browser." },
+  { seat: "Producer", name: "ZComms", status: "beta", path: "/zcomms/",
     title: "A voice in their ear, inside Zoom.",
     body: "Producer talkback and IFB in the meeting your guests already joined." },
-  { seat: "Producer · editor", name: "Volt", status: "source", path: "/volt/",
+  { seat: "Graphics", name: "Volt", status: "source", path: "/volt/",
     title: "The rundown drives the show.",
     body: "Stories, approvals and media in one place. Cleared clips go straight to Pro&rsquo;s Preview." },
-  { seat: "OBS streamer", name: "CoreVideo for OBS", status: "free", path: "/obs/",
+  { seat: "OBS streamer", name: "CoreVideo OBS plugin", status: "free", path: "/obs/",
     title: "Zoom guests as OBS sources.",
     body: "Each guest&rsquo;s video and audio as its own source. Windows and Apple Silicon." },
   { seat: "Owner · admin", name: "CoreVideo account", status: "available", path: "/account/",
-    title: "Manage your crew.",
-    body: "Sign in to the web console. Desktop integration is in development." },
-  { seat: "Pro outputs", name: "CoreVideo Pro", status: "available", path: "/pro/",
-    title: "Stream, record and ISO at once.",
-    body: "RTMP and SRT out, a program recording, a synced recording per guest, NDI and virtual camera." },
+    title: "One account for the crew.",
+    body: "Organisations, shows and crew at manage.corevideo.io. Pro signs in from Settings &rarr; Account." },
 ];
 
 const STATUS_LABEL = { available: "Available", beta: "Beta", coming: "Coming", free: "Free", source: "Source install" };
+
+function statusChip(status) {
+  return `<span class="mv-status mv-status-${status}">${STATUS_LABEL[status]}</span>`;
+}
 
 function seatTile({ seat, name, status, tally, title, body, path }) {
   return `<a class="mv-tile${tally ? ` mv-${tally}` : ""}" href="${path}">
@@ -313,12 +331,12 @@ function homeContent() {
     <span class="mv-bar"><span class="mv-seat"><span class="mv-dot" aria-hidden="true"></span>PGM · Director · TD</span><span class="mv-res">CoreVideo Pro · 1080p60</span></span>
     <div class="mv-pgm-body">
       <h1 id="home-heading">Every seat in the control room. One system.</h1>
-      <p class="lede">Run a Zoom show on your own or share the work with a director, audio engineer, producer and presenters. Check each tool below for availability.</p>
+      <p class="lede">Run a Zoom show on your own or share the work with a director, audio engineer, producer and presenters.</p>
       <div class="hero-actions">
-        <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+        <a class="button primary" href="${PRO_RELEASE_SETUP}">Download CoreVideo Pro</a>
         <a class="button" href="/pro/">What Pro does</a>
       </div>
-      <p class="mv-fine">Version ${PRO_LATEST} for Windows. <a href="${PRO_RELEASES_LATEST}">Release notes</a></p>
+      <p class="mv-fine">Version ${PRO_RELEASE} for Windows. <a href="${PRO_RELEASE_NOTES}">Release notes</a></p>
     </div>
   </div>
   ${SEAT_TILES.map(seatTile).join("\n  ")}
@@ -329,35 +347,34 @@ function homeContent() {
     <div><h3>The show follows the meeting.</h3><p>The tile wall reflows as guests join and leave. Active-speaker cuts, names straight into lower thirds, and a show that keeps running through breakout rooms.</p></div>
     <div><h3>Talkback inside the meeting.</h3><p>A 16-channel producer intercom carried in the same Zoom call your guests joined. No second app, no extra hardware.</p></div>
     <div><h3>Picture and sound on one clock.</h3><p>A 1080p60 GPU pipeline keeps audio and video locked while you stream and record at the same time.</p></div>
-    <div><h3>Every guest recorded. Every frame checked.</h3><p>A synced recording for each guest on the program clock. Before each release, every output is checked frame by frame.</p></div>
+    <div><h3>Every guest recorded, on one clock.</h3><p>A synced recording for each guest on the same clock as Program, the stream, NDI and the virtual camera, with Final Cut Pro and DaVinci Resolve multicam XML of the live cut. If the media core restarts, recording resumes on its own.</p></div>
   </div>
 </section>
 <section class="start-panel" aria-labelledby="start-heading">
   <div>
     <h2 id="start-heading">Start with Pro. Add seats as the crew grows.</h2>
-    <p>Already in OBS? The free plugin brings Zoom guests in as sources today.</p>
+    <p>Already in OBS? The free CoreVideo OBS plugin brings Zoom guests in as sources.</p>
   </div>
   <div class="hero-actions">
-    <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
-    <a class="button" href="/download/">Get the OBS plugin</a>
+    <a class="button primary" href="${PRO_RELEASE_SETUP}">Download CoreVideo Pro</a>
+    <a class="button" href="/download/#obs-plugin">Get the OBS plugin</a>
   </div>
 </section>`;
 }
 
-// CoreVideo Remote. Status must stay true: the gateway at remote.corevideo.io
-// is live, but it needs a Pro release with the Remote settings, and Program
-// browser monitoring needs a qualified desktop release.
+// CoreVideo Remote. Beta from Pro 1.6.0: Settings > Remote in Pro, the gateway
+// at remote.corevideo.io, crew multiview video over WebRTC.
 function remotePageContent() {
   return `<section class="hero product-hero screenshot-hero">
   <div class="hero-copy">
-    <p class="eyebrow">Coming &middot; runs in any browser</p>
+    <p class="eyebrow">Beta &middot; runs in any browser</p>
     <h1>CoreVideo Remote</h1>
     <p class="lede">Run a CoreVideo Pro show from anywhere. The TD cuts from a touch multiview, the A1 mixes with PFL and loudness meters, and the venue opens no ports.</p>
     <div class="hero-actions">
-      <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+      <a class="button primary" href="${PRO_RELEASE_SETUP}">Download CoreVideo Pro ${PRO_RELEASE}</a>
       <a class="button" href="#how-it-connects">How it connects</a>
     </div>
-    <p class="product-utility"><span>Remote requires a development build. The Windows 1.5.0 installer does not include this workflow.</span></p>
+    <p class="product-utility"><span>In CoreVideo Pro ${PRO_RELEASE} and later</span><a href="https://remote.corevideo.io/">remote.corevideo.io</a></p>
   </div>
   <figure class="hero-media product-shot">
     <img src="/assets/remote-td-demo.webp" width="1440" height="900" alt="Remote TD page: Preview and Program monitors, eight source tiles, scene buttons, transition controls, lower thirds and the Q&amp;A queue">
@@ -373,10 +390,15 @@ function remotePageContent() {
 <section id="how-it-connects">
   <h2>How it connects</h2>
   <p>CoreVideo Pro dials out to the Remote service over a secure WebSocket, so the venue opens no ports and needs no VPN. The crew opens <strong>remote.corevideo.io</strong> in a browser and signs in with Google.</p>
+  <ol>
+    <li>Create the show at <strong>remote.corevideo.io/admin</strong> and copy its Show ID and secret.</li>
+    <li>In CoreVideo Pro, open <strong>Settings &rarr; Remote</strong>, paste them and turn on <strong>Allow remote crew</strong>.</li>
+    <li>Authorise each crew member&rsquo;s account and give it one role: EIC, TD, A1, A2, graphics or producer.</li>
+  </ol>
   <ul>
-    <li>The show&rsquo;s admin authorises each account and gives it one role: TD, A1, A2, graphics or producer.</li>
+    <li>Program and multiview video reach the browser over WebRTC.</li>
     <li>One person holds the switcher at a time. A Companion or Stream Deck at the venue always outranks a remote operator.</li>
-    <li>Program and multiview video reach the browser over WebRTC. That part is still being connected.</li>
+    <li>The REMOTE chip in Pro&rsquo;s Studio shows who is connected, who holds the switcher, and Release and Revoke.</li>
     <li>Remote crew seats will be unlimited with a <a href="/account/">CoreVideo account</a>.</li>
   </ul>
 </section>`;
@@ -390,7 +412,7 @@ function tallyPageContent() {
     <h1>CoreVideo Tally</h1>
     <p class="lede">Every panelist knows when they&rsquo;re on. Their phone turns red on Program, yellow in Preview and green when they&rsquo;re clear.</p>
     <div class="hero-actions">
-      <a class="button primary" href="${PRO_LATEST_SETUP}">Download CoreVideo Pro</a>
+      <a class="button primary" href="${PRO_RELEASE_SETUP}">Download CoreVideo Pro</a>
       <a class="button" href="#set-up">Set it up</a>
     </div>
   </div>
@@ -411,7 +433,7 @@ function tallyPageContent() {
   <h2>Set it up</h2>
   <ol>
     <li>In CoreVideo Pro, open <strong>Settings &rarr; Tally</strong> and turn on <strong>Panelist tally page</strong>.</li>
-    <li>Enter the show name and your tally key. <a href="/support/">Contact support</a> for a tally key.</li>
+    <li>Enter the show name and your tally key. <a href="/support/#tally-key">Request a tally key</a>.</li>
     <li>Copy the panelist link and send it with each person&rsquo;s PIN. Settings shows how many screens are watching and when the last update went out.</li>
   </ol>
   <p><strong>Coming with the <a href="/account/">CoreVideo account</a>:</strong> sign in to CoreVideo Pro and Tally sets itself up for your show. No show name or key to type.</p>
@@ -419,28 +441,68 @@ function tallyPageContent() {
 </section>`;
 }
 
-// CoreVideo account: approved platform (spec merged 2026-12-19), not live.
-// The web console is live. Keep desktop enrolment and billing separate.
+// CoreVideo account: the web console at manage.corevideo.io is live. Pro 1.6.0
+// signs in from Settings > Account; the launch gate ships switched off, so no
+// sign-in is needed to start Pro. Billing is not live.
 function accountPageContent() {
   return `<section class="hero product-hero">
   <div class="hero-copy">
     <p class="eyebrow">Web console available</p>
     <h1>CoreVideo account</h1>
-    <p class="lede">Sign in to organise your shows and invite crew members.</p>
+    <p class="lede">One account for your organisation, your shows and your crew.</p>
     <div class="hero-actions">
       <a class="button primary" href="https://manage.corevideo.io/">Open the console</a>
-      <a class="button" href="/support/">Ask a question</a>
+      <a class="button" href="/support/#account">Support</a>
     </div>
-    <p class="product-utility"><span>Keep using the sign-in instructions for your installed tools.</span></p>
   </div>
   <figure class="hero-media account-sheet" aria-label="Account availability">
     <dl>
-      <div><dt>Web console</dt><dd>Sign in at manage.corevideo.io</dd></div>
-      <div><dt>Pro 1.5.0</dt><dd>Use Zoom sign-in inside Pro</dd></div>
-      <div><dt>Desktop licensing</dt><dd>In development</dd></div>
+      <div><dt>Web console</dt><dd>manage.corevideo.io, Google or Microsoft sign-in</dd></div>
+      <div><dt>CoreVideo Pro ${PRO_RELEASE}</dt><dd>Settings &rarr; Account. No sign-in needed to launch</dd></div>
+      <div><dt>CoreVideo Connect</dt><dd>Crew invites and the comms matrix (beta)</dd></div>
       <div><dt>Automatic show setup</dt><dd>Planned for connected tools</dd></div>
     </dl>
   </figure>
+</section>`;
+}
+
+// CoreVideo Connect: beta web intercom. Only what works today: crew join in a
+// browser at connect.corevideo.io with their CoreVideo account (SSO through
+// manage.corevideo.io), crew invites from Manage, and every route (channels,
+// program feeds, IFB) set in the show's crew matrix in Manage. No native apps,
+// channel counts or latency figures until they ship and are published.
+function connectPageContent() {
+  return `<section class="hero product-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Beta &middot; runs in any browser</p>
+    <h1>CoreVideo Connect</h1>
+    <p class="lede">Intercom for the whole crew, not only the people in the Zoom meeting. Channels, IFB and program feeds, routed from one matrix.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="https://connect.corevideo.io/">Open Connect</a>
+      <a class="button" href="https://manage.corevideo.io/">Set up a show</a>
+    </div>
+  </div>
+  <figure class="hero-media account-sheet" aria-label="Connect availability">
+    <dl>
+      <div><dt>Crew panel</dt><dd>connect.corevideo.io, in a browser</dd></div>
+      <div><dt>Sign-in</dt><dd>Your CoreVideo account</dd></div>
+      <div><dt>Routing</dt><dd>The crew matrix in manage.corevideo.io</dd></div>
+      <div><dt>Phone and desktop apps</dt><dd>Coming</dd></div>
+    </dl>
+  </figure>
+</section>
+<section class="link-grid product-features" aria-label="What Connect does">
+  <div><strong>One crew matrix</strong><span>Channels, program feeds and IFB for every crew member on one grid in the show&rsquo;s Manage page.</span></div>
+  <div><strong>Invite the crew</strong><span>Add crew by email from Manage. They sign in with their own account and see the shows they are on.</span></div>
+  <div><strong>Talk and listen in a browser</strong><span>Talk keys, listen levels and IFB on connect.corevideo.io. Nothing to install.</span></div>
+</section>
+<section>
+  <h2>Connect, ZComms and Pro</h2>
+  <ul>
+    <li><strong>Connect</strong> links the crew to each other.</li>
+    <li><strong><a href="/zcomms/">ZComms</a></strong> and Pro&rsquo;s Comms page talk to people inside the Zoom meeting.</li>
+    <li>Both use the same show in your <a href="/account/">CoreVideo account</a>.</li>
+  </ul>
 </section>`;
 }
 
@@ -448,10 +510,10 @@ function obsPageContent() {
   return `<section class="hero product-hero">
   <div class="hero-copy">
     <p class="eyebrow">Free, open-source OBS Studio plugin</p>
-    <h1>CoreVideo for OBS</h1>
-    <p class="lede">Bring Zoom participants into OBS as native video and audio sources. Build scenes from individual guests, screen shares, and interpretation feeds.</p>
+    <h1>CoreVideo OBS plugin</h1>
+    <p class="lede">Bring Zoom participants into OBS as individual video and audio sources. Build scenes from individual guests, screen shares, and interpretation feeds.</p>
     <div class="hero-actions">
-      <a class="button primary" href="/download/">Download the plugin</a>
+      <a class="button primary" href="/download/#obs-plugin">Download the plugin</a>
       <a class="button" href="/quickstart/">Operator quickstart</a>
     </div>
   </div>
@@ -492,35 +554,61 @@ function screenshotSocialImage({ file, width, height, alt }) {
   };
 }
 
+// The Pro page is the hub of the system: the product, then every tool that
+// works with it. Feature lists name only what ships in PRO_RELEASE (CoreVideoPro
+// README, CHANGELOG and docs/release-goals/v1.6.0.md). No screenshot: see the
+// note at PRO_RELEASE.
 function proPageContent() {
-  return `<section class="hero product-hero screenshot-hero">
+  const system = [
+    { ...products.find((p) => p.path === "/remote/"), seat: "Remote TD, A1, framing, producer", job: "Run Pro from a browser with live multiview video" },
+    { ...products.find((p) => p.path === "/edge/"), seat: "Remote guest, field", job: "More Zoom guests and recordings from a second machine over NDI or SRT" },
+    { ...products.find((p) => p.path === "/tally/"), seat: "Panelists, talent", job: "Red on Program, yellow in Preview, on any phone" },
+    { ...products.find((p) => p.path === "/connect/"), seat: "Crew comms", job: "Channels, IFB and program feeds for the whole crew" },
+    { ...products.find((p) => p.path === "/zcomms/"), seat: "Producer to talent", job: "Standalone talkback into the Zoom meeting" },
+    { ...products.find((p) => p.path === "/volt/"), seat: "Graphics", job: "Rundown, media library and distribution" },
+    { ...products.find((p) => p.path === "/obs/"), seat: "OBS users", job: "Zoom guests as OBS sources" },
+    { ...products.find((p) => p.path === "/account/"), seat: "Owner, admin", job: "Organisations, shows, crew and licences" },
+  ];
+  return `<section class="hero product-hero">
   <div class="hero-copy">
-    <p class="eyebrow">Standalone production studio for Windows</p>
+    <p class="eyebrow">Production studio for Windows</p>
     <h1>CoreVideo Pro</h1>
-    <p class="lede">Switch a Zoom production from one console. Route participant video and audio, rehearse talent cues, and send Program to recording, streaming, NDI, and a Windows virtual camera.</p>
+    <p class="lede">The control room for live shows built around Zoom guests. Switch, compose, play graphics, mix, record, stream and talk to talent from one app, with a CoreVideo tool for every other seat in the crew.</p>
     <div class="hero-actions">
-      <a class="button primary" href="${PRO_LATEST_SETUP}">Download Pro ${PRO_LATEST} for Windows</a>
-      <a class="button" href="/pro/documentation/">Pro documentation</a>
+      <a class="button primary" href="${PRO_RELEASE_SETUP}">Download Pro ${PRO_RELEASE} for Windows</a>
+      <a class="button" href="${PRO_GUIDE}">Get started</a>
     </div>
-    <p class="product-utility"><a href="${PRO_LATEST_TAG}">What&rsquo;s new in ${PRO_LATEST}</a><a href="${PRO_ANNOUNCEMENT}">The 1.0 announcement</a><a href="${PRO_REPO}">GitHub repository</a></p>
+    <p class="product-utility"><a href="${PRO_RELEASE_NOTES}">What&rsquo;s new in ${PRO_RELEASE}</a><a href="#system">Works with</a><a href="${PRO_REPO}">GitHub repository</a></p>
   </div>
-  ${productScreenshot(PRO_STUDIO_IMAGE, "Studio on macOS with eight AI-generated guest feeds in a sample show")}
+  <figure class="hero-media account-sheet" aria-label="CoreVideo Pro ${PRO_RELEASE} at a glance">
+    <dl>
+      <div><dt>Show inputs</dt><dd>16</dd></div>
+      <div><dt>Zoom guests</dt><dd>10 (8 at 1080p)</dd></div>
+      <div><dt>ISO recordings</dt><dd>8, plus Program up to 4K</dd></div>
+      <div><dt>Talkback channels</dt><dd>16, inside the meeting</dd></div>
+      <div><dt>Return buses</dt><dd>4 (mix-minus)</dd></div>
+      <div><dt>Graphics packs</dt><dd>9</dd></div>
+      <div><dt>Control API</dt><dd>110 actions</dd></div>
+    </dl>
+  </figure>
 </section>
 <section class="link-grid" aria-label="CoreVideo Pro features">
-  <div><strong>Individual Zoom sources</strong><span>Join by link and route each guest&rsquo;s video and audio separately. View the live roster and follow the active speaker as needed.</span></div>
+  <div><strong>The show follows the meeting</strong><span>Guests seat themselves, the Tiles wall reflows as they join and leave, the active speaker never goes empty, and clean names go straight to lower thirds.</span></div>
   <div><strong>Talkback inside the meeting</strong><span>The Comms page talks to people in the meeting over Zoom&rsquo;s private talkback channels. The room does not hear you, and there is no second app or audio cable.</span></div>
-  <div><strong>1080p60 on the GPU</strong><span>A Direct3D 11 compositor renders Program, Preview and the multiviewer, with per-source framing, borders, colour grading, lower thirds and graphics.</span></div>
-  <div><strong>Program and guest outputs</strong><span>Program recording, per-guest ISO recordings, an SRT or RTMP stream, NDI with an optional graphics key, and the &ldquo;CoreVideo Pro Camera&rdquo; for Zoom, Teams or OBS.</span></div>
+  <div><strong>One clock, on the GPU</strong><span>A Direct3D 11 compositor renders Program, Preview and the multiviewer. Program, every ISO, the stream, NDI and the virtual camera share one clock.</span></div>
+  <div><strong>Every output at once</strong><span>Program recording, per-guest ISO recordings, SRT, RTMP/RTMPS or HLS, NDI with a graphics key, the &ldquo;CoreVideo Pro Camera&rdquo;, and a Zoom feed into a second meeting.</span></div>
 </section>
 <section>
-  <h2>What&rsquo;s in Pro ${PRO_LATEST}</h2>
+  <h2>What&rsquo;s in Pro ${PRO_RELEASE}</h2>
   <div class="feature-set">
     <div>
       <h3>Sources</h3>
       <ul>
-        <li>Use a Zoom screen share as a scene layer in 1.5.0. The dedicated share audio strip is in development. Test shared sound before your show.</li>
-        <li>Up to 16 sources on the wall: 8 Zoom guests, plus NDI, SRT, RTMP and local inputs</li>
-        <li>Separate Zoom audio and video feeds, up to 1080p when provided by Zoom</li>
+        <li>Up to 16 sources on the wall: up to 10 Zoom guests (8 at 1080p), plus NDI, SRT, RTMP and local inputs</li>
+        <li>Guests who turn their camera on take a free input</li>
+        <li>Active speaker holds the last guest who spoke</li>
+        <li>Clean names from Zoom and Mukana registrations</li>
+        <li>Zoom screen share as an input with its own A1 strip</li>
         <li>Webcams, capture cards, screen and window capture</li>
         <li>Local video clips and stills, in sync with their audio</li>
         <li>Built-in SMPTE colour bars with a 1 kHz tone</li>
@@ -529,46 +617,59 @@ function proPageContent() {
     <div>
       <h3>Production</h3>
       <ul>
-        <li>Scenes with Preview, Program and Take, plus a Smart move transition</li>
+        <li>Preview, Program and Take with Cut, Fade, Dip, Wipe and Smart move</li>
+        <li>Lossless cold Takes: the previous shot holds until the clip is ready</li>
+        <li>Shot Layouts: scene and graphics in one Take</li>
         <li>CoreVideo Tiles: guests composed into one styled gallery, with Tile names</li>
-        <li>Seven graphics style packs, each with its own motion, and a show colour palette</li>
-        <li>A Graphics Designer that redraws live, lower thirds, crawls and a Q&amp;A queue</li>
-        <li>A multiviewer with Program and Preview tally, and <a href="/tally/">CoreVideo Tally</a> for panelists&rsquo; phones</li>
+        <li>Fit, Fit + blur and Fill, colour grading, curves and scopes</li>
+        <li>Multiview and Program/Preview pop-outs, and <a href="/tally/">CoreVideo Tally</a> for panelists&rsquo; phones</li>
       </ul>
     </div>
     <div>
-      <h3>Comms</h3>
+      <h3>Graphics</h3>
       <ul>
-        <li>Talk privately to people in your Zoom meeting</li>
-        <li>Private comms mode, so the room never hears you</li>
-        <li>Needs host or co-host, and talent on the Zoom desktop or mobile app</li>
+        <li>Nine graphics style packs, each with its own motion, and a show colour palette</li>
+        <li>A Graphics Designer that redraws live</li>
+        <li>Lower thirds, crawls, F1&ndash;F12 hotkeys and Update on air</li>
+        <li>Tables and crawls from data files and feeds, scoreboards and countdowns</li>
+        <li>YouTube and Twitch chat with operator review</li>
+        <li>Mukana audience Q&amp;A and a raised-hands wall</li>
+        <li>Export and import a show&rsquo;s graphics as one file</li>
       </ul>
     </div>
     <div>
       <h3>Audio</h3>
       <ul>
-        <li>Routing matrix with Program and per-guest ISO taps</li>
+        <li>Routing matrix with Program, ISO and monitor taps</li>
+        <li>Per-strip gate, EQ, compressor and limiter, and bus dynamics</li>
+        <li>VST3 plug-ins in isolated processes</li>
+        <li>Pre-fader listen and two aux buses</li>
+        <li>Four return buses (Program minus chosen sources) to any audio device</li>
+        <li>Clip sound falls back to FFmpeg when Windows can&rsquo;t decode it, and A1 shows each clip&rsquo;s audio status</li>
         <li>BS.1770 loudness metering</li>
-        <li>Bus dynamics and a limiter</li>
-        <li>Monitor output to any Windows audio device</li>
       </ul>
     </div>
     <div>
       <h3>Recording &amp; streaming</h3>
       <ul>
-        <li>Program and per-guest ISO MP4s on hardware encoders</li>
-        <li>SRT with GPU-direct HEVC or H.264, and RTMP</li>
+        <li>Program recording up to 4K and per-guest ISO MP4s on hardware encoders</li>
+        <li>On Stop, ISO recordings write Final Cut Pro and DaVinci Resolve multicam XML with the live cut in it</li>
+        <li>SRT, RTMP/RTMPS and HLS with GPU-direct HEVC or H.264</li>
         <li>NDI output on its own switch, plus an NDI graphics key (fill and key)</li>
+        <li>Zoom feed: Program into a second Zoom meeting, with its sound back as an input</li>
         <li>Every output on the BT.709 HD colour standard, and labelled</li>
-        <li>Recording resumes on its own if the media engine restarts</li>
+        <li>Recording resumes on its own if the media core restarts</li>
       </ul>
     </div>
     <div>
-      <h3>Control</h3>
+      <h3>Comms and control</h3>
       <ul>
-        <li>Keyboard and Stream Deck control through a Bitfocus Companion module</li>
-        <li>A local control API for automation</li>
-        <li>Redacted support bundles for troubleshooting</li>
+        <li>Talk privately to people in your Zoom meeting, with Private comms so the room never hears you</li>
+        <li>Control API over HTTP, WebSocket and OSC (110 actions)</li>
+        <li>Bitfocus Companion module with feedback colours</li>
+        <li><a href="/remote/">CoreVideo Remote</a> (beta): crew run the show from a browser</li>
+        <li>Sign in to your <a href="/account/">CoreVideo account</a> in Settings &rarr; Account. No sign-in needed to launch</li>
+        <li>Redacted support bundles from Settings &rarr; Health and support</li>
       </ul>
     </div>
   </div>
@@ -577,38 +678,96 @@ function proPageContent() {
   <h2>Before you install</h2>
   <ul>
     <li>Windows 10 or later, 64-bit, with a Direct3D 11 GPU and current graphics drivers.</li>
-    <li>The installer is <strong>not yet code-signed</strong>, so Windows SmartScreen may warn the first time. Choose <em>More info &rarr; Run anyway</em>. A signed build will follow in a 1.0.x update.</li>
+    <li>The installer is <strong>not yet code-signed</strong>, so Windows SmartScreen may warn the first time. Choose <em>More info &rarr; Run anyway</em>.</li>
     <li>Setup asks for administrator approval once, to register the virtual camera.</li>
     <li>First launch downloads and verifies the media runtime, so it needs internet access.</li>
+    <li>Comms needs Pro&rsquo;s Zoom account to be host or co-host, and talent on the Zoom desktop or mobile app.</li>
   </ul>
-  <p>Not in ${PRO_LATEST}: macOS, captions, the automatic scene director, and Blackmagic or AJA capture. They are not on this page because they do not ship.</p>
+  <p>Not in ${PRO_RELEASE}: macOS, captions, the automatic scene director, and Blackmagic or AJA capture.</p>
 </section>
-<section>
-  <h2>Which one do I use?</h2>
-  <p>Already run your shows in OBS? The free <a href="/core-plugin/">OBS plugin</a> brings clean Zoom participants into the OBS you already have. Need only talkback, with its own operator? <a href="/zcomms/">ZComms</a> is the standalone desk. Want the whole studio in one app? That is CoreVideo Pro.</p>
+<section id="system">
+  <h2>Works with</h2>
   <table>
-    <thead><tr><th>Product</th><th>Form factor</th><th>Best for</th></tr></thead>
+    <thead><tr><th>Tool</th><th>Seat</th><th>Status</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td><strong>CoreVideo</strong> &mdash; Free, available now</td><td>OBS Studio plugin</td><td>Operators already running shows in OBS who want clean Zoom participants as native sources, ISO recording, an Active Speaker Director, and Stream Deck control.</td></tr>
-      <tr><td><strong>ZComms</strong> &mdash; Available now</td><td>Standalone Windows app</td><td>Productions that need talkback: named keys into Zoom&apos;s private talkback channels, with its own operator position. See <a href="/zcomms/">ZComms</a>.</td></tr>
-      <tr><td><strong>CoreVideo Pro</strong> &mdash; 1.0, available now</td><td>Standalone Windows app</td><td>Producers who want a dedicated studio: Zoom guests, cameras, screens and media in scenes, talkback, and every output from one console.</td></tr>
+      ${system.map(({ name, path, seat, status, job }) => `<tr><td><a href="${path}"><strong>${name}</strong></a></td><td>${seat}</td><td>${statusChip(status)}</td><td>${job}</td></tr>`).join("\n      ")}
     </tbody>
   </table>
 </section>`;
 }
 
-// As built for 1.0, from the CoreVideoPro README's architecture section. This
+// Getting started with Pro. Built from the CoreVideoPro README, release guide
+// and reference docs (remote-gateway.md, panelist-tally.md, cvp-licence.md).
+// Every menu path here is the app's own label.
+function proGuideContent() {
+  return `<h1>Get started with CoreVideo Pro</h1>
+<p class="lede">Install Pro ${PRO_RELEASE}, sign in to Zoom, and run a first show.</p>
+<div class="hero-actions">
+  <a class="button primary" href="${PRO_RELEASE_SETUP}">Download Pro ${PRO_RELEASE} for Windows</a>
+  <a class="button" href="${PRO_RELEASE_NOTES}">Release notes and checksums</a>
+</div>
+<h2 id="install">Install</h2>
+<ol>
+<li>Download <a href="${PRO_RELEASE_SETUP}">CoreVideoPro-Setup-v${PRO_RELEASE}.exe</a> and run it. Installing replaces an earlier version and keeps your settings and recordings.</li>
+<li>The installer is not yet code-signed. If Windows SmartScreen warns, choose <em>More info &rarr; Run anyway</em>.</li>
+<li>Approve the administrator prompt. It registers the CoreVideo Pro Camera.</li>
+<li>Launch Pro. The first launch downloads and verifies the media runtime, so it needs internet access.</li>
+</ol>
+<p>Needs Windows 10 or later, 64-bit, with a Direct3D 11 GPU and current graphics drivers. NDI output and NDI sources need <a href="https://ndi.video">NDI Tools or the NDI Runtime</a>.</p>
+<h2 id="zoom">Sign in to Zoom</h2>
+<ol>
+<li>Open the <strong>Zoom</strong> tab and choose <strong>Sign in with Zoom</strong>. Your browser opens Zoom&rsquo;s consent page and returns to Pro.</li>
+<li>Paste a meeting link and join. Guests who turn their camera on take a free input.</li>
+</ol>
+<p>Comms (talkback) needs Pro&rsquo;s Zoom account to be host or co-host, and talent on the Zoom desktop or mobile app.</p>
+<h2 id="first-show">First show</h2>
+<ol>
+<li>In Studio, select a scene so it shows in Preview.</li>
+<li>Press <strong>Take</strong> (or Space). Program now shows that scene.</li>
+<li>Make a 10&ndash;20 second test recording, stop it, and play the file back to check picture, sound and sync.</li>
+</ol>
+<h2 id="outputs">Outputs</h2>
+<ul>
+<li><strong>Record</strong>: Program and an ISO recording per guest, with multicam XML for Final Cut Pro and DaVinci Resolve on Stop.</li>
+<li><strong>Stream</strong>: SRT, RTMP/RTMPS or HLS.</li>
+<li><strong>NDI</strong>: Program, plus an optional graphics key.</li>
+<li><strong>Virtual camera</strong>: choose &ldquo;CoreVideo Pro Camera&rdquo; in Zoom, Teams or OBS.</li>
+<li><strong>Zoom feed</strong>: Program into a second Zoom meeting, with its sound back as a Show Input.</li>
+<li><strong>Returns</strong>: up to four mix-minus buses to any audio device, in A1.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>Open Settings with the gear at the top right of Studio, or Ctrl+,.</p>
+<table>
+<thead><tr><th>Section</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Settings &rarr; Account</td><td>Sign in to your <a href="/account/">CoreVideo account</a>. Pro launches without it.</td></tr>
+<tr><td>Settings &rarr; Tally</td><td>Turn on <strong>Panelist tally page</strong>, enter the show name and tally key, and copy the panelist link. See <a href="/tally/">CoreVideo Tally</a>.</td></tr>
+<tr><td>Settings &rarr; Remote</td><td>Paste the Show ID and secret from remote.corevideo.io/admin and turn on <strong>Allow remote crew</strong>. See <a href="/remote/">CoreVideo Remote</a>.</td></tr>
+<tr><td>Settings &rarr; Health and support</td><td><strong>Export support bundle</strong>: redacted logs to attach to a bug report.</td></tr>
+</tbody>
+</table>
+<h2 id="control">Control</h2>
+<p>Pro serves a local control API on port 8011 (HTTP and WebSocket) and OSC, listening on 127.0.0.1 only. The <a href="${PRO_REPO}/tree/main/companion-module-corevideopro">Bitfocus Companion module</a> connects to it for Stream Deck control.</p>
+<h2 id="more">More</h2>
+<ul>
+<li><a href="${PRO_REPO}#readme">CoreVideo Pro README</a>: every feature, in detail</li>
+<li><a href="/pro/documentation/">Pro architecture</a></li>
+<li><a href="/support/#pro">Support</a></li>
+</ul>`;
+}
+
+// As built, from the CoreVideoPro README's architecture section. This
 // page used to be the June design document (a React/Vite renderer in an
 // Electron or Tauri shell, macOS, an AI director, Blackmagic/AJA); none of
 // that is what shipped, so it now describes the product people can install.
 function proDocsContent() {
   return `<h1>CoreVideo Pro Architecture</h1>
-<p>How CoreVideo Pro ${PRO_LATEST} is put together on Windows. The as-built detail, with the evidence behind each capability, lives in the <a href="${PRO_REPO}#readme">project README</a>. For the OBS plugin&apos;s internals, see the <a href="/core-plugin/">Core Plugin guide</a>.</p>
+<p>How CoreVideo Pro ${PRO_RELEASE} is put together on Windows. The as-built detail, with the evidence behind each capability, lives in the <a href="${PRO_REPO}#readme">project README</a>. For the OBS plugin&apos;s internals, see the <a href="/core-plugin/">Core Plugin guide</a>.</p>
 <h2>Three processes</h2>
 <ul>
 <li><strong>The operator console</strong> is a native WinUI 3 app on .NET 9. It owns no real-time media: it sends production commands and draws the program, preview and multiviewer from shared GPU textures.</li>
 <li><strong>The media core</strong> is a C++ process that owns real-time pixels and audio: the Direct3D 11 compositor, the audio mixer and dynamics, the Media Foundation recorder, and every output sender.</li>
-<li><strong>The Zoom engine</strong> is a separate process that runs the Zoom Meeting SDK and writes each participant&apos;s raw video and audio to shared memory, so a problem inside the SDK cannot take the console down with it.</li>
+<li><strong>The Zoom engine</strong> is a separate process that runs the Zoom Meeting SDK and writes each participant&apos;s raw video and audio to shared memory, so a problem inside the SDK cannot take the console down with it. The Zoom feed into a second meeting runs in its own engine process.</li>
 </ul>
 <p>The console and the core talk over typed JSON-line commands and snapshots on the child process&apos;s standard input and output. Video crosses process boundaries as keyed-mutex DXGI shared textures, never as copies through a pipe.</p>
 <h2>Sources</h2>
@@ -616,11 +775,11 @@ function proDocsContent() {
 <h2>Program</h2>
 <p>A scene is a layout of slots. The operator builds the next shot in Preview and Takes it to Program. The compositor renders Program, Preview and the multiviewer on the GPU at 1080p60, with per-source framing, borders, colour grading, CoreVideo Tiles, lower thirds and graphics. A short Program buffer (two or three frames) helps absorb short render delays at 60 fps.</p>
 <h2>Outputs</h2>
-<p>Depending on available encoder capacity, Pro supports an MP4 Program recording and per-guest ISO recordings on hardware encoders with isolated write queues, an SRT stream with GPU-direct HEVC or H.264 encoding or an RTMP stream, NDI with an optional graphics key, and the &ldquo;CoreVideo Pro Camera&rdquo; registered with the Windows Frame Server for Zoom, Teams or OBS. If the media core restarts, recording resumes and the stream reconnects on their own.</p>
+<p>Depending on available encoder capacity, Pro supports an MP4 Program recording and per-guest ISO recordings on hardware encoders with isolated write queues, an SRT, RTMP/RTMPS or HLS stream with GPU-direct HEVC or H.264 encoding, NDI with an optional graphics key, the Zoom feed into a second meeting, four mix-minus return buses to audio devices, and the &ldquo;CoreVideo Pro Camera&rdquo; registered with the Windows Frame Server for Zoom, Teams or OBS. If the media core restarts, recording resumes and the stream reconnects on their own.</p>
 <h2>Comms</h2>
 <p>Talkback rides the Zoom Meeting SDK&apos;s private talkback channels, so the operator speaks to chosen people in the meeting without the room hearing. Before using private cues, confirm with a listener on each output that only the intended participants can hear them.</p>
 <h2>What was tested</h2>
-<p>Windows 1.5.0 passed packaging and runtime checks. The hosted clean-machine installer check and outputs soak were skipped for that build. For evidence specific to your version, read the <a href="${PRO_LATEST_TAG}">release notes</a>.</p>`;
+<p>The checks each release passed are in its release notes: <a href="${PRO_RELEASE_NOTES}">CoreVideo Pro ${PRO_RELEASE}</a>.</p>`;
 }
 
 // The CoreVideo Pro 1.0 announcement. Leads with the four pillars the owner
@@ -631,10 +790,10 @@ function proDocsContent() {
 function proAnnouncementContent() {
   return `<p class="eyebrow">Release &middot; November 12, 2026</p>
 <h1>CoreVideo Pro 1.0 is here</h1>
-<p class="lede">CoreVideo Pro, the standalone production studio for Zoom shows, has its first stable release. Version ${PRO_VERSION} is available today for Windows.</p>
+<p class="lede">CoreVideo Pro, the standalone production studio for Zoom shows, has its first stable release. Version ${PRO_1_0_VERSION} is available today for Windows.</p>
 <div class="hero-actions">
-  <a class="button primary" href="${PRO_SETUP}">Download CoreVideo Pro ${PRO_VERSION} for Windows</a>
-  <a class="button" href="${PRO_RELEASE_TAG}">Release notes and checksums</a>
+  <a class="button primary" href="${PRO_1_0_SETUP}">Download CoreVideo Pro ${PRO_1_0_VERSION} for Windows</a>
+  <a class="button" href="${PRO_1_0_NOTES}">Release notes and checksums</a>
   <a class="button" href="/pro/">About CoreVideo Pro</a>
 </div>
 <h2>Built around the guests, not around a capture window</h2>
@@ -659,7 +818,7 @@ function proAnnouncementContent() {
 <p>Both soaks ran while the same PC was also running a game. Earlier soaks of the same test on an idle machine delivered every frame on all three outputs. Frame skips under heavy competing GPU load are tracked for a 1.0.x update.</p>
 <h2>Install</h2>
 <ol>
-<li>Download <a href="${PRO_SETUP}">CoreVideoPro-Setup-v${PRO_VERSION}.exe</a> and run it.</li>
+<li>Download <a href="${PRO_1_0_SETUP}">CoreVideoPro-Setup-v${PRO_1_0_VERSION}.exe</a> and run it.</li>
 <li>The installer is <strong>not yet code-signed</strong>. If Windows SmartScreen warns, choose <em>More info &rarr; Run anyway</em>. A signed build will follow in a 1.0.x update.</li>
 <li>Approve the administrator prompt. It registers the CoreVideo Pro Camera.</li>
 <li>Sign in with Zoom, then rehearse: select a source in Preview, Take it, and make a short test recording before your first show.</li>
@@ -673,7 +832,7 @@ function proAnnouncementContent() {
 function zcommsPageContent() {
   return `<section class="hero product-hero screenshot-hero">
   <div class="hero-copy">
-    <p class="eyebrow">Talkback and IFB station for Windows</p>
+    <p class="eyebrow">Beta &middot; talkback and IFB station for Windows</p>
     <h1>ZComms</h1>
     <p class="lede">Cue talent privately during a Zoom production. Assign named keys to people or groups and connect feeds from a console or intercom.</p>
     <div class="hero-actions">
@@ -777,13 +936,13 @@ function zcommsPageContent() {
 <section>
   <h2>Where it fits</h2>
   <p>ZComms is its own app and shares the Zoom Meeting SDK and the sign-in broker with the rest of CoreVideo. It is the standalone desk: what you run when the intercom is the job, on its own machine or beside a switcher that has nothing to do with Zoom.</p>
-  <p>The <a href="/core-plugin/">CoreVideo plugin</a> includes a Zoom Talkback dock on Windows (v0.1.45 and later), for operators keying talent from OBS. macOS talkback is unavailable. ZComms provides a separate operator position and feeds from a larger comms system.</p>
+  <p>The <a href="/core-plugin/">CoreVideo OBS plugin</a> includes a Zoom Talkback dock on Windows (v0.1.45 and later), for operators keying talent from OBS. macOS talkback is unavailable. ZComms provides a separate operator position and feeds from a larger comms system.</p>
   <table>
     <thead><tr><th>Product</th><th>Form factor</th><th>Talkback</th></tr></thead>
     <tbody>
-      <tr><td><strong>ZComms</strong></td><td>Standalone Windows app</td><td>The whole product &mdash; a full desk, extern feeds, and its own operator position. Shipping now.</td></tr>
-      <tr><td><strong>CoreVideo</strong> for OBS</td><td>OBS Studio plugin</td><td>A Zoom Talkback dock beside the video routing, for the operator already cutting the show in OBS. Windows, v0.1.45 and later; unavailable on macOS.</td></tr>
-      <tr><td><strong>CoreVideo Pro</strong></td><td>Standalone Windows app</td><td>The Comms page inside the production studio, for the operator running the whole show from Pro. Shipping in <a href="${PRO_ANNOUNCEMENT}">version 1.0</a>.</td></tr>
+      <tr><td><strong>ZComms</strong></td><td>Standalone Windows app</td><td>The whole product &mdash; a full desk, extern feeds, and its own operator position. Beta.</td></tr>
+      <tr><td><strong>CoreVideo OBS plugin</strong></td><td>OBS Studio plugin</td><td>A Zoom Talkback dock beside the video routing, for the operator already cutting the show in OBS. Windows, v0.1.45 and later; unavailable on macOS.</td></tr>
+      <tr><td><strong>CoreVideo Pro</strong></td><td>Standalone Windows app</td><td>The Comms page inside the production studio, for the operator running the whole show from Pro. Since <a href="${PRO_ANNOUNCEMENT}">version 1.0</a>.</td></tr>
     </tbody>
   </table>
 </section>`;
@@ -954,7 +1113,10 @@ function markdownToHtml(markdown) {
     if (heading) {
       flushAll();
       const level = heading[1].length;
-      html.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+      // "## Title {#anchor}" gives the heading an id other pages can link to.
+      const anchored = /^(.*?)\s*\{#([a-z0-9-]+)\}$/.exec(heading[2]);
+      const id = anchored ? ` id="${anchored[2]}"` : "";
+      html.push(`<h${level}${id}>${inlineMarkdown(anchored ? anchored[1] : heading[2])}</h${level}>`);
       continue;
     }
 
@@ -1061,14 +1223,57 @@ function downloadPageContent() {
   const windowsZip = v && `${releaseAssets}/CoreVideo-Windows-x64-v${v}.zip`;
 
   return `<header class="page-intro">
-  <h1>Download CoreVideo for OBS</h1>
-  <p class="lede">Choose the installer for the computer running OBS Studio.</p>
-  <p><a href="#other-products">Looking for another CoreVideo product?</a></p>
+  <h1>Downloads</h1>
+  <p class="lede">Installers for every CoreVideo app. Tally, Remote, Connect and the account open in a browser.</p>
 </header>
+<section class="download-panel" id="pro" aria-labelledby="pro-heading">
+  <p class="product-platform">Windows x64 / v${PRO_RELEASE}</p>
+  <h2 id="pro-heading">CoreVideo Pro</h2>
+  <p>Windows 10 or later, 64-bit, with a Direct3D 11 GPU. The installer is not yet code-signed.</p>
+  <div class="hero-actions">
+    <a class="button primary" href="${PRO_RELEASE_SETUP}">Download CoreVideo Pro ${PRO_RELEASE}</a>
+    <a class="button" href="${PRO_GUIDE}">Get started</a>
+  </div>
+  <ul class="download-links">
+    <li><a href="${PRO_RELEASE_NOTES}">Release notes and checksums</a></li>
+    <li><a href="/pro/">About CoreVideo Pro</a></li>
+  </ul>
+</section>
+<div class="download-grid">
+  <section class="download-panel" id="edge" aria-labelledby="edge-heading">
+    <p class="product-platform">Windows x64 / beta</p>
+    <h2 id="edge-heading">CoreVideo Edge</h2>
+    <p>A second Windows machine for more Zoom guests, sent to Pro over NDI or SRT. Unsigned beta.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="${EDGE_DOWNLOADS}/CoreVideoEdge-${EDGE_BETA}-Setup.exe">Download Edge beta</a>
+      <a class="button" href="${EDGE_DOWNLOADS}/CoreVideoEdge-${EDGE_BETA}-win-x64.zip">Portable ZIP</a>
+    </div>
+    <ul class="download-links">
+      <li><a href="${EDGE_RELEASE}">Release notes and checksums</a></li>
+      <li><a href="/edge/">About Edge</a></li>
+    </ul>
+  </section>
+  <section class="download-panel" id="zcomms" aria-labelledby="zcomms-heading">
+    <p class="product-platform">Windows x64 / beta / v${ZCOMMS_VERSION}</p>
+    <h2 id="zcomms-heading">ZComms</h2>
+    <p>Windows 10 or 11. Per-user installer, no administrator rights. Unsigned.</p>
+    <div class="hero-actions">
+      <a class="button primary" href="${ZCOMMS_RELEASES_LATEST}">Download ZComms</a>
+    </div>
+    <ul class="download-links">
+      <li><a href="${ZCOMMS_RELEASES_LATEST}">Release notes</a></li>
+      <li><a href="/zcomms/">About ZComms</a></li>
+    </ul>
+  </section>
+</div>
+<section id="obs-plugin" aria-labelledby="obs-plugin-heading">
+  <h2 id="obs-plugin-heading">CoreVideo OBS plugin</h2>
+  <p>Free. Choose the installer for the computer running OBS Studio.</p>
+</section>
 <div class="download-grid">
   <section class="download-panel" id="windows" aria-labelledby="windows-heading">
     <p class="product-platform">Windows x64${v ? ` / v${v}` : ""}</p>
-    <h2 id="windows-heading">Windows</h2>
+    <h3 id="windows-heading">Windows</h3>
     <p>Windows 10 or 11 with 64-bit OBS Studio. OBS 32.2.2 or later is recommended.</p>
     <div class="hero-actions">
       <a class="button primary" href="${windowsInstaller}">Download Windows installer</a>
@@ -1082,7 +1287,7 @@ function downloadPageContent() {
   </section>
   <section class="download-panel" id="macos" aria-labelledby="macos-heading">
     <p class="product-platform">Apple Silicon / v${MAC_VERSION}</p>
-    <h2 id="macos-heading">macOS</h2>
+    <h3 id="macos-heading">macOS</h3>
     <p>Apple Silicon Mac with OBS Studio 32.2.1 or later. Developer ID signed and Apple notarized.</p>
     <div class="hero-actions">
       <a class="button primary" href="${MAC_INSTALLER}">Download macOS installer</a>
@@ -1119,13 +1324,17 @@ function downloadPageContent() {
   <h2>Companion and source builds</h2>
   <p>Download the <a href="https://github.com/iamfatness/CoreVideo/releases/download/v0.1.44/corevideo-obs-1.0.2.tgz">CoreVideo module for Companion v5 or newer</a>. For build instructions, including Linux, see the <a href="https://github.com/iamfatness/CoreVideo">CoreVideo GitHub repository</a>.</p>
 </section>
-<section id="other-products">
-  <h2>Other CoreVideo products</h2>
+<section id="volt">
+  <h2>Volt</h2>
+  <p>Source install: Python 3.12 or newer, FFmpeg and ffprobe. <a href="${VOLT_OPERATIONS}#install">Install from source</a></p>
+</section>
+<section id="browser">
+  <h2>In a browser</h2>
   <ul class="other-products">
-    <li><a href="/pro/">CoreVideo Pro</a><span>Standalone studio for Windows</span></li>
-    <li><a href="/edge/">CoreVideo Edge</a><span>Windows beta installer and portable ZIP</span></li>
-    <li><a href="/zcomms/">ZComms</a><span>Talkback and IFB for Windows</span></li>
-    <li><a href="/volt/">Volt</a><span>Source installation and operations guide</span></li>
+    <li><a href="/tally/">CoreVideo Tally</a><span>Panelist link from Pro&rsquo;s Settings &rarr; Tally</span></li>
+    <li><a href="/remote/">CoreVideo Remote</a><span>remote.corevideo.io &middot; beta</span></li>
+    <li><a href="/connect/">CoreVideo Connect</a><span>connect.corevideo.io &middot; beta</span></li>
+    <li><a href="/account/">CoreVideo account</a><span>manage.corevideo.io</span></li>
   </ul>
 </section>`;
 }
@@ -1136,8 +1345,7 @@ function pluginJsonLd() {
   const app = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "CoreVideo for OBS",
-    alternateName: "CoreVideo OBS Plugin",
+    name: "CoreVideo OBS plugin",
     applicationCategory: "MultimediaApplication",
     applicationSubCategory: "OBS Studio plugin",
     operatingSystem: "Windows 10, Windows 11, macOS on Apple Silicon",
@@ -1149,7 +1357,7 @@ function pluginJsonLd() {
     softwareHelp: `${PRIMARY_ORIGIN}/documentation/`,
     license: "https://opensource.org/licenses/MIT",
     isAccessibleForFree: true,
-    image: OG_IMAGE,
+    image: PLUGIN_SOCIAL_IMAGE.image,
     offers: {
       "@type": "Offer",
       price: "0",
@@ -1215,9 +1423,10 @@ function siteFooter(note = footerNote) {
     </nav>
     <nav class="footer-links" aria-label="Resources">
       <a href="/download/">Downloads</a>
-      <a href="/quickstart/">Operator quickstart</a>
+      <a href="/pro/guide/">Pro guide</a>
+      <a href="/pro/documentation/">Pro architecture</a>
+      <a href="/quickstart/">OBS plugin quickstart</a>
       <a href="/documentation/">OBS plugin docs</a>
-      <a href="/pro/documentation/">Pro docs</a>
       <a href="/support/">Support</a>
       <a href="https://github.com/iamfatness/CoreVideo">GitHub</a>
     </nav>
@@ -1293,10 +1502,10 @@ try {
 }
 
 for (const page of pages) {
-  const markdown = normalizeText(
+  const isHome = page.output === "index.html";
+  const markdown = isHome ? "" : normalizeText(
     fs.readFileSync(path.join(wikiDir, page.source), "utf8"),
   );
-  const isHome = page.output === "index.html";
   const html = layout(page, isHome ? homeContent() : markdownToHtml(markdown), {
     home: isHome,
     canonical: canonicalUrl(page.output),
@@ -1328,9 +1537,10 @@ writeText(
   "obs/index.html",
   layout(
     {
-      title: "CoreVideo for OBS",
-      seoTitle: "CoreVideo for OBS - Native Zoom Video and Audio Sources",
+      title: "CoreVideo OBS plugin",
+      seoTitle: "CoreVideo OBS plugin - Zoom Guests as OBS Sources",
       description: "Bring individual Zoom guests, audio, screen shares, and interpretation channels into OBS Studio. Free for Windows and Apple Silicon.",
+      socialImage: PLUGIN_SOCIAL_IMAGE,
     },
     obsPageContent(),
     { home: true, canonical: canonicalUrl("obs/index.html"), jsonLd: pluginJsonLd() },
@@ -1341,11 +1551,9 @@ writeText(
   "download/index.html",
   layout(
     {
-      title: "Download",
-      seoTitle: "Download CoreVideo - Free Zoom Plugin for OBS Studio",
-      description: RELEASE_VERSION
-        ? `Download CoreVideo v${RELEASE_VERSION}, the free open-source OBS Studio plugin for Zoom. Windows and macOS installers, checksums, and setup.`
-        : "Download CoreVideo, the free open-source OBS Studio plugin for Zoom. Windows and macOS installers, checksums, and setup.",
+      title: "Downloads",
+      seoTitle: "Download CoreVideo Pro, Edge, ZComms and the OBS Plugin",
+      description: `Download CoreVideo Pro ${PRO_RELEASE} for Windows, the Edge beta, ZComms and the free CoreVideo OBS plugin for Windows and Apple Silicon.`,
     },
     downloadPageContent(),
     {
@@ -1363,8 +1571,7 @@ writeText(
       title: "CoreVideo Pro",
       seoTitle: "CoreVideo Pro - Zoom Production Studio for Windows",
       description:
-        "CoreVideo Pro for Windows: up to 8 Zoom guests, 16 sources, scenes, graphics, talkback, ISO recording, streaming, NDI and virtual camera.",
-      socialImage: screenshotSocialImage(PRO_STUDIO_IMAGE),
+        "CoreVideo Pro for Windows: up to 10 Zoom guests, 16 sources, scenes, graphics, talkback, ISO recording, streaming, NDI and virtual camera.",
     },
     proPageContent(),
     {
@@ -1376,7 +1583,26 @@ writeText(
   ),
 );
 
-// CoreVideo Pro documentation page
+// Getting started with CoreVideo Pro (the footer's "Pro guide").
+writeText(
+  "pro/guide/index.html",
+  layout(
+    {
+      title: "Get started with CoreVideo Pro",
+      seoTitle: "Get Started with CoreVideo Pro - Install, Zoom, First Show",
+      description:
+        "Install CoreVideo Pro for Windows, sign in to Zoom, run a first show, set up outputs, Tally and Remote, and export a support bundle.",
+    },
+    proGuideContent(),
+    {
+      canonical: canonicalUrl("pro/guide/index.html"),
+      footerText:
+        "CoreVideo and CoreVideo Pro are independent products and are not affiliated with Zoom Video Communications, Inc.",
+    },
+  ),
+);
+
+// CoreVideo Pro architecture page
 writeText(
   "pro/documentation/index.html",
   layout(
@@ -1438,9 +1664,9 @@ writeText(
   layout(
     {
       title: "Volt",
-      seoTitle: "CoreVideo Volt - Show Rundown, Media Library, and Publishing",
+      seoTitle: "Volt - Show Rundown, Media Library and Publishing",
       description:
-        "Run a show from a shared rundown, find and cue clips, and publish approved versions from one CoreVideo Volt session.",
+        "Run a show from a shared rundown, find and cue clips, and publish approved versions from one Volt session.",
       socialImage: {
         image: `${PRIMARY_ORIGIN}/assets/volt-rundown.png`,
         imageAlt: "Volt operator rundown and cue controls",
@@ -1460,7 +1686,7 @@ writeText(
       title: "CoreVideo Remote",
       seoTitle: "CoreVideo Remote - Run Your Zoom Show From a Browser",
       description:
-        "Coming: run a CoreVideo Pro show from any browser. Touch multiview switching, joystick reframing, and an A1 page with PFL and loudness meters.",
+        "Beta: run a CoreVideo Pro show from any browser. Touch multiview with live video, joystick reframing, and an A1 page with PFL and loudness meters.",
       socialImage: {
         image: `${PRIMARY_ORIGIN}/assets/remote-td-demo.webp`,
         imageAlt: "CoreVideo Remote TD page in a demo session",
@@ -1488,13 +1714,27 @@ writeText(
 );
 
 writeText(
+  "connect/index.html",
+  layout(
+    {
+      title: "CoreVideo Connect",
+      seoTitle: "CoreVideo Connect - Crew Intercom in a Browser (Beta)",
+      description:
+        "Beta: intercom for the whole production crew. Channels, IFB and program feeds set in one crew matrix, in a browser with your CoreVideo account.",
+    },
+    connectPageContent(),
+    { home: true, canonical: canonicalUrl("connect/index.html") },
+  ),
+);
+
+writeText(
   "account/index.html",
   layout(
     {
       title: "CoreVideo account",
       seoTitle: "CoreVideo Account - Web Console for Your Crew",
       description:
-        "Sign in to the CoreVideo web console to manage your organisation and crew. Desktop integration is in development.",
+        "One CoreVideo account for your organisation, shows and crew at manage.corevideo.io. CoreVideo Pro signs in from Settings > Account.",
     },
     accountPageContent(),
     { home: true, canonical: canonicalUrl("account/index.html") },
@@ -1523,8 +1763,7 @@ writeText(
   ),
 );
 
-// ZComms talkback signal path. Drawn in the site's own tokens (unlike the two
-// older Pro diagrams, which predate the console design language).
+// ZComms talkback signal path. Drawn in the site's own tokens.
 writeText(
   "zcomms/images/zcomms-signal-path.svg",
   `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="470" viewBox="0 0 1120 470" role="img" aria-labelledby="zcsp-t zcsp-d">
@@ -1595,121 +1834,14 @@ writeText(
 </svg>`,
 );
 
-// CoreVideo Pro system architecture diagram
-writeText(
-  "pro/images/corevideo-pro-architecture.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="640" viewBox="0 0 1160 640" role="img" aria-labelledby="cvpa-t cvpa-d">
-  <title id="cvpa-t">CoreVideo Pro system architecture</title>
-  <desc id="cvpa-d">The React/Vite operator renderer drives a native C++ media core over typed IPC. An isolated Zoom Meeting SDK process and local Blackmagic/AJA capture feed raw frames into the core, which composites on the GPU and produces program recording, per-guest ISO, and RTMP/NDI/SRT streaming outputs.</desc>
-  <defs>
-    <style>
-      .bg{fill:#07101c}.panel{fill:#111827;stroke:#2dd4bf;stroke-width:2}.sub{fill:#0b1220;stroke:#334155;stroke-width:1.5}.text{font-family:Segoe UI,Arial,sans-serif;fill:#f8fafc}.muted{font-family:Segoe UI,Arial,sans-serif;fill:#94a3b8}.accent{font-family:Segoe UI,Arial,sans-serif;fill:#67e8f9}.arrow{stroke:#67e8f9;stroke-width:3;fill:none;marker-end:url(#cvpa-arr)}
-    </style>
-    <marker id="cvpa-arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#67e8f9"/></marker>
-  </defs>
-  <rect class="bg" width="1160" height="640"/>
-  <rect class="panel" x="40" y="40" width="1080" height="124" rx="14"/>
-  <text class="text" x="70" y="78" font-size="24" font-weight="700">Operator Renderer &#x2014; React / Vite</text>
-  <text class="muted" x="70" y="102" font-size="14">renders the UI only &#x2014; never owns media; swappable Electron / Tauri / native shell</text>
-  <rect class="sub" x="70" y="114" width="232" height="36" rx="8"/><text class="text" x="86" y="138" font-size="14">Production Console</text>
-  <rect class="sub" x="318" y="114" width="232" height="36" rx="8"/><text class="text" x="334" y="138" font-size="14">Scenes &amp; Templates</text>
-  <rect class="sub" x="566" y="114" width="256" height="36" rx="8"/><text class="text" x="582" y="138" font-size="14">Source &amp; Audio Panels</text>
-  <rect class="sub" x="838" y="114" width="252" height="36" rx="8"/><text class="text" x="854" y="138" font-size="14">Keyboard Command Layer</text>
-  <path class="arrow" d="M580 164 L580 214"/>
-  <text class="accent" x="592" y="194" font-size="14">typed IPC &#xB7; commands + state</text>
-  <rect class="panel" x="40" y="224" width="300" height="384" rx="14"/>
-  <text class="text" x="68" y="262" font-size="20" font-weight="700">Capture</text>
-  <rect class="sub" x="68" y="282" width="244" height="118" rx="10"/>
-  <text class="text" x="86" y="312" font-size="16">Zoom Meeting SDK</text>
-  <text class="muted" x="86" y="336" font-size="13">isolated process &#xB7; raw video,</text>
-  <text class="muted" x="86" y="356" font-size="13">audio, and screen share</text>
-  <text class="muted" x="86" y="382" font-size="13">auto-reconnect &#xB7; webinar mode</text>
-  <rect class="sub" x="68" y="416" width="244" height="106" rx="10"/>
-  <text class="text" x="86" y="446" font-size="16">Local Capture</text>
-  <text class="muted" x="86" y="470" font-size="13">Blackmagic DeckLink /</text>
-  <text class="muted" x="86" y="490" font-size="13">UltraStudio &#xB7; AJA Io / Kona</text>
-  <rect class="panel" x="420" y="224" width="320" height="384" rx="14"/>
-  <text class="text" x="448" y="262" font-size="20" font-weight="700">Native Media Core &#x2014; C++</text>
-  <rect class="sub" x="448" y="282" width="264" height="40" rx="8"/><text class="text" x="464" y="308" font-size="15">GPU Compositor &#xB7; D3D 11/12 &#xB7; Metal</text>
-  <rect class="sub" x="448" y="330" width="264" height="40" rx="8"/><text class="text" x="464" y="356" font-size="15">Scene Graph Engine</text>
-  <rect class="sub" x="448" y="378" width="264" height="40" rx="8"/><text class="text" x="464" y="404" font-size="15">Smart Audio Mixer</text>
-  <rect class="sub" x="448" y="426" width="264" height="40" rx="8"/><text class="text" x="464" y="452" font-size="15">Graphics &#xB7; Lower-thirds &#xB7; Captions</text>
-  <rect class="sub" x="448" y="474" width="264" height="48" rx="8"/><text class="text" x="464" y="498" font-size="15">AI Director</text><text class="muted" x="464" y="516" font-size="12">Magic Scene &#xB7; Set &amp; Forget</text>
-  <rect class="sub" x="448" y="530" width="264" height="40" rx="8"/><text class="text" x="464" y="556" font-size="15">Hardware Encoder</text>
-  <rect class="panel" x="820" y="224" width="300" height="384" rx="14"/>
-  <text class="text" x="848" y="262" font-size="20" font-weight="700">Outputs</text>
-  <rect class="sub" x="848" y="282" width="244" height="46" rx="8"/><text class="text" x="866" y="310" font-size="15">Program Record &#xB7; MP4 / MOV</text>
-  <rect class="sub" x="848" y="338" width="244" height="46" rx="8"/><text class="text" x="866" y="366" font-size="15">Per-guest ISO Record</text>
-  <rect class="sub" x="848" y="394" width="244" height="46" rx="8"/><text class="text" x="866" y="422" font-size="15">RTMP / NDI / SRT Stream</text>
-  <rect class="sub" x="848" y="450" width="244" height="46" rx="8"/><text class="text" x="866" y="478" font-size="15">WebRTC Monitor</text>
-  <path class="arrow" d="M340 414 L420 414"/>
-  <text class="accent" x="344" y="402" font-size="12">raw frames &#xB7; media bus</text>
-  <path class="arrow" d="M740 414 L820 414"/>
-  <text class="accent" x="744" y="402" font-size="12">encoded program + ISO</text>
-</svg>`,
-);
-
-// CoreVideo Pro production pipeline diagram
-writeText(
-  "pro/images/corevideo-pro-pipeline.svg",
-  `<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="460" viewBox="0 0 1160 460" role="img" aria-labelledby="cvpp-t cvpp-d">
-  <title id="cvpp-t">CoreVideo Pro production pipeline</title>
-  <desc id="cvpp-d">Zoom participants and local cameras are captured and synchronised, composited by the GPU scene-graph engine under direction from the AI director and audio mixer, and produced as a program feed that is encoded to recording, ISO, and streaming outputs.</desc>
-  <defs>
-    <style>
-      .bg{fill:#07101c}.stage{fill:#111827;stroke:#2dd4bf;stroke-width:2}.aux{fill:#0b1220;stroke:#334155;stroke-width:1.5}.text{font-family:Segoe UI,Arial,sans-serif;fill:#f8fafc}.muted{font-family:Segoe UI,Arial,sans-serif;fill:#94a3b8}.accent{font-family:Segoe UI,Arial,sans-serif;fill:#67e8f9}.flow{stroke:#67e8f9;stroke-width:3;fill:none;marker-end:url(#cvpp-arr)}
-    </style>
-    <marker id="cvpp-arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#67e8f9"/></marker>
-  </defs>
-  <rect class="bg" width="1160" height="460"/>
-  <rect class="stage" x="30" y="180" width="180" height="100" rx="12"/>
-  <text class="text" x="50" y="214" font-size="16" font-weight="700">Sources</text>
-  <text class="muted" x="50" y="240" font-size="13">Zoom participants</text>
-  <text class="muted" x="50" y="260" font-size="13">+ local cameras</text>
-  <rect class="stage" x="270" y="180" width="180" height="100" rx="12"/>
-  <text class="text" x="290" y="214" font-size="16" font-weight="700">Capture &amp; Sync</text>
-  <text class="muted" x="290" y="240" font-size="13">SDK + SDI/HDMI</text>
-  <text class="muted" x="290" y="260" font-size="13">A/V alignment</text>
-  <rect class="stage" x="510" y="160" width="190" height="140" rx="12"/>
-  <text class="text" x="530" y="194" font-size="16" font-weight="700">Scene Graph</text>
-  <text class="text" x="530" y="214" font-size="16" font-weight="700">Compositor</text>
-  <text class="muted" x="530" y="240" font-size="13">GPU &#xB7; slots,</text>
-  <text class="muted" x="530" y="260" font-size="13">transitions,</text>
-  <text class="muted" x="530" y="280" font-size="13">graphics &amp; captions</text>
-  <rect class="stage" x="760" y="180" width="160" height="100" rx="12"/>
-  <text class="text" x="780" y="214" font-size="16" font-weight="700">Program</text>
-  <text class="muted" x="780" y="240" font-size="13">Take &#xB7; Cut /</text>
-  <text class="muted" x="780" y="260" font-size="13">Fade / Slide</text>
-  <rect class="stage" x="980" y="180" width="150" height="100" rx="12"/>
-  <text class="text" x="1000" y="214" font-size="16" font-weight="700">Encode</text>
-  <text class="muted" x="1000" y="240" font-size="13">Record &#xB7; ISO</text>
-  <text class="muted" x="1000" y="260" font-size="13">RTMP/NDI/SRT</text>
-  <rect class="aux" x="510" y="40" width="190" height="70" rx="10"/>
-  <text class="text" x="530" y="70" font-size="15" font-weight="700">AI Director</text>
-  <text class="muted" x="530" y="92" font-size="12">Magic Scene &#xB7; Set &amp; Forget</text>
-  <rect class="aux" x="270" y="350" width="430" height="70" rx="10"/>
-  <text class="text" x="290" y="380" font-size="15" font-weight="700">Smart Audio Mixer</text>
-  <text class="muted" x="290" y="402" font-size="12">per-source gain, leveling, limiter &#x2192; mixed program bus</text>
-  <path class="flow" d="M210 230 L270 230"/>
-  <path class="flow" d="M450 230 L510 230"/>
-  <path class="flow" d="M700 230 L760 230"/>
-  <path class="flow" d="M920 230 L980 230"/>
-  <path class="flow" d="M605 110 L605 160"/>
-  <text class="accent" x="616" y="140" font-size="12">scene decisions</text>
-  <path class="flow" d="M700 360 C760 360 800 300 810 282"/>
-  <text class="accent" x="708" y="338" font-size="12">mixed audio</text>
-</svg>`,
-);
-
 // Shared site imagery used in page heroes and social cards.
 for (const name of [
+  "corevideo-system-share.jpg",
   "corevideo-share.jpg",
   "obs-multiview.webp",
-  "dynamic-gallery.webp",
   "edge-routing.png",
   "volt-rundown.png",
   "remote-td-demo.webp",
-  PRO_STUDIO_IMAGE.file,
   ZCOMMS_PANEL_IMAGE.file,
 ]) {
   const source = path.join(siteAssetsDir, name);
@@ -1729,16 +1861,10 @@ if (fs.existsSync(logoSource)) {
   fs.copyFileSync(logoSource, logoTarget);
 }
 
-const proStudioSource = path.join(siteAssetsDir, "corevideo-pro-studio.webp");
 // Owner review pages have their own URLs, but are not navigation or sitemap entries.
 const reviewPagesSource = path.join(siteAssetsDir, "reviews");
 if (fs.existsSync(reviewPagesSource)) {
   fs.cpSync(reviewPagesSource, path.join(outDir, "reviews"), { recursive: true });
-}
-if (fs.existsSync(proStudioSource)) {
-  const proStudioTarget = path.join(outDir, "pro", "images", "corevideo-pro-studio.webp");
-  ensureDir(proStudioTarget);
-  fs.copyFileSync(proStudioSource, proStudioTarget);
 }
 
 const docsImagesSource = path.join(docsDir, "images");
@@ -1784,7 +1910,7 @@ const docsHtml = fs.readFileSync(path.join(docsDir, "index.html"), "utf8")
         title: DOCS_TITLE,
         description: DOCS_DESCRIPTION,
         url: DOCS_CANONICAL,
-        image: OG_IMAGE,
+        ...PLUGIN_SOCIAL_IMAGE,
       }) +
       "\n" + ANALYTICS_BEACON + "</head>",
   );
